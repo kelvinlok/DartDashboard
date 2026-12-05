@@ -82,8 +82,6 @@ Steady Hand tracks each player's own visits: other players' turns do not interru
 
 Equipment and pins save immediately and are included in exports. Levels are derived from match records, so undo or deleting a game can lower a level or revoke eligibility. Equipment keeps the highest remaining level; if Bronze is lost, its cosmetics and medals are hidden. Ineligible poses fall back to the classic dance; saved preferences become active again if the required level is re-earned. Stamps are shown only while their achievement is eligible. Reloading or importing a backup recalculates progress without replaying notifications.
 
-The original [achievement samples](achievements-preview.html) remain available in the footer as a separate, read-only design preview using sample players.
-
 ## Arcade feedback and accessibility
 
 The throwing player has an enlarged lineup card. After a completed three-dart visit of 26 points or fewer, or a bust, up to two standby players react with playful roast bubbles. On desktop, oversized comic bubbles burst into the board area; mobile layouts keep the phrases within wider player cards. Bubbles allow clicks through them. Checkouts and solo games are excluded. Bubbles clear on handover or undo; reduced-motion mode removes their entrance animation.
