@@ -1,6 +1,6 @@
 # OCHE — 301 arcade darts
 
-Open **index.html** directly in a modern browser. The entire app is in one file: HTML, CSS, JavaScript, interactive SVG dartboard, animations, and synthesized sound. No installation, server, build, or internet connection is required.
+Open **index.html** directly in a modern browser. The entire app is in one file: HTML, CSS, JavaScript, interactive SVG dartboard, animations, and synthesized sound. No installation, server, build, or internet connection is required. Open **[tutorial.html](tutorial.html)** (also linked from the footer and **How to play**) for the standalone interactive 3D throwing coach covering stance, grip, aim, and release mechanics.
 
 ## Playing
 

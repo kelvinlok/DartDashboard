@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="christmas">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06110d">
+  <meta name="description" content="Interactive 3D darts throwing tutorial: master stance, grip, aim, release, and follow-through for consistent accuracy.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230b1f17'/%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%23ffd35c' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='7' fill='none' stroke='%231ba86d' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23e63949'/%3E%3C/svg%3E">
+  <title>OCHE — 3D Throwing Tutorial &amp; Accuracy Coach</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#090c11;
+      --surface:#121822;
+      --surface-2:#192231;
+      --ink:#f1f5fa;
+      --ink-soft:#cbd5e4;
+      --muted:#8394ab;
+      --line:rgba(148,163,184,.16);
+      --line-strong:rgba(148,163,184,.3);
+      --accent:#c8ff4d;
+      --accent-ink:#0b1206;
+      --accent-soft:rgba(200,255,77,.12);
+      --accent-border:rgba(200,255,77,.4);
+      --cyan:#38f2d8;
+      --violet:#b88cff;
+      --gold:#ffbe4f;
+      --danger:#ff5f6d;
+      --body-bg:
+        radial-gradient(ellipse 900px 620px at 50% 14%,rgba(200,255,77,.06),transparent 65%),
+        radial-gradient(ellipse 680px 520px at 88% 8%,rgba(56,242,216,.045),transparent 62%),
+        var(--bg);
+      --btn-grad:linear-gradient(180deg,#d3ff6b 0%,#b8f23b 100%);
+      --btn-grad-hover:linear-gradient(180deg,#ddff87 0%,#c5f84f 100%);
+      --btn-border:rgba(211,255,107,.82);
+      --card-bg:linear-gradient(180deg,#151d29 0%,#0f151f 100%);
+      --slot-bg:rgba(8,11,17,.74);
+      --rail:linear-gradient(90deg,transparent,#c8ff4d 25%,#38f2d8 75%,transparent);
+      --font:'Segoe UI Variable','Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      --font-display:'Bahnschrift','DIN Alternate','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;
+      --font-mono:'Cascadia Code','JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+    }
+    :root[data-theme="christmas"]{
+      --bg:#06110d;
+      --surface:#0f2119;
+      --surface-2:#173026;
+      --ink:#f6faf6;
+      --ink-soft:#d2e2d9;
+      --muted:#8aa89a;
+      --line:rgba(255,226,158,.15);
+      --line-strong:rgba(255,226,158,.3);
+      --accent:#ffd35c;
+      --accent-ink:#1c1404;
+      --accent-soft:rgba(255,211,92,.13);
+      --accent-border:rgba(255,211,92,.44);
+      --cyan:#63f2e6;
+      --violet:#d59eff;
+      --gold:#ffd35c;
+      --danger:#ff6472;
+      --body-bg:
+        radial-gradient(ellipse 960px 640px at 50% 16%,rgba(255,204,92,.09),transparent 65%),
+        radial-gradient(ellipse 680px 520px at 86% 6%,rgba(230,57,73,.07),transparent 62%),
+        radial-gradient(ellipse 700px 560px at 12% 84%,rgba(25,148,96,.1),transparent 62%),
+        var(--bg);
+      --btn-grad:linear-gradient(180deg,#ffe588 0%,#f0b932 100%);
+      --btn-grad-hover:linear-gradient(180deg,#ffeda6 0%,#f7c84b 100%);
+      --btn-border:rgba(255,232,146,.88);
+      --card-bg:linear-gradient(180deg,#13281f 0%,#0b1812 100%);
+      --slot-bg:rgba(6,15,11,.76);
+      --rail:repeating-linear-gradient(-45deg,#e23644 0 9px,#fff6e8 9px 18px,#178a58 18px 27px,#ffd35c 27px 36px);
+    }
+
+    *{box-sizing:border-box}
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{
+      margin:0;min-height:100svh;color:var(--ink);
+      font-family:var(--font);font-size:14px;line-height:1.5;
+      -webkit-font-smoothing:antialiased;background:var(--body-bg);
+    }
+    button,input{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    button{
+      cursor:pointer;color:inherit;touch-action:manipulation;
+      transition:background .18s,border-color .18s,color .18s,transform .15s,box-shadow .18s;
+    }
+    button:active:not(:disabled){transform:scale(.975)}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    a{color:inherit;text-decoration:none}
+    svg{display:block}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--accent)}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+    /* Header */
+    .app-header{
+      max-width:1480px;margin:0 auto;height:82px;padding:0 36px;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      border-bottom:1px solid var(--line);
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:34px;height:34px;color:var(--accent);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 34%,transparent));flex-shrink:0}
+    .wordmark{font-family:var(--font-display);font-size:30px;font-weight:800;font-style:italic;letter-spacing:-1px;line-height:.95}
+    .brand-sub{font-size:10px;letter-spacing:2.1px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1}
+    .header-right{display:flex;align-items:center;gap:10px}
+    .btn{
+      border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--ink);
+      border-radius:10px;min-height:38px;padding:8px 14px;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      font-size:12px;font-weight:600;white-space:nowrap;
+    }
+    .btn:hover{background:var(--surface-2);border-color:var(--accent-border)}
+    .btn.primary{
+      background:var(--btn-grad);color:var(--accent-ink);border-color:var(--btn-border);font-weight:700;
+      box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 22%,transparent);
+    }
+    .btn.primary:hover{background:var(--btn-grad-hover);transform:translateY(-1px)}
+    .btn.active-toggle{
+      color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft);
+    }
+    .btn.mistake-on{
+      color:#ffb2b8;border-color:rgba(255,95,109,.55);background:rgba(255,95,109,.18);
+    }
+    .btn svg{width:15px;height:15px;flex-shrink:0}
+    .pill{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+      padding:4px 10px;border-radius:999px;
+      background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);
+    }
+
+    main{max-width:1480px;margin:0 auto;padding:28px 36px 40px}
+
+    /* Hero Title */
+    .hero-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+    .hero-head h1{font-family:var(--font-display);font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.8px;line-height:1.05;margin:8px 0 10px}
+    .hero-head p{margin:0;color:var(--ink-soft);max-width:650px;font-size:14px;line-height:1.6}
+    .spec-strip{display:flex;gap:10px;flex-wrap:wrap}
+    .spec-chip{
+      padding:9px 13px;border-radius:12px;background:var(--card-bg);border:1px solid var(--line);
+      min-width:118px;
+    }
+    .spec-chip small{display:block;font-size:10px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+    .spec-chip strong{display:block;font-family:var(--font-mono);font-size:15px;color:var(--accent);margin-top:3px}
+
+    /* Interactive 3D Studio */
+    .studio-shell{
+      position:relative;border-radius:20px;overflow:hidden;
+      background:var(--card-bg);border:1px solid var(--line-strong);
+      box-shadow:0 24px 64px rgba(0,0,0,.55);
+      margin-bottom:34px;
+    }
+    .studio-shell:before{content:"";display:block;height:4px;background:var(--rail)}
+
+    .module-tabs{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+      padding:14px 18px;border-bottom:1px solid var(--line);
+      background:rgba(0,0,0,.22);
+    }
+    .module-tab{
+      text-align:left;padding:12px 14px;border-radius:12px;
+      border:1px solid var(--line);background:rgba(255,255,255,.025);
+      display:flex;align-items:center;gap:12px;min-width:0;
+    }
+    .module-tab:hover{background:var(--surface-2);border-color:var(--line-strong)}
+    .module-tab[aria-selected="true"]{
+      background:var(--accent-soft);border-color:var(--accent-border);
+      box-shadow:inset 3px 0 0 var(--accent);
+    }
+    .module-num{
+      width:30px;height:30px;border-radius:9px;flex-shrink:0;
+      display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;
+      background:var(--slot-bg);border:1px solid var(--line);color:var(--muted);
+    }
+    .module-tab[aria-selected="true"] .module-num{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+    .module-tab strong{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+    .module-tab small{display:block;font-size:11px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    .studio-body{display:grid;grid-template-columns:minmax(0,1fr) 368px;align-items:stretch}
+
+    /* 3D Canvas viewport */
+    .viewport-col{position:relative;display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.035),rgba(0,0,0,.38) 78%)}
+    .canvas-wrap{position:relative;width:100%;aspect-ratio:16/10;min-height:380px;max-height:560px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+    .canvas-wrap:active{cursor:grabbing}
+    #stage3d{width:100%;height:100%;display:block}
+
+    .hud-top-left{
+      position:absolute;top:14px;left:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;max-width:calc(100% - 136px);
+    }
+    .hud-badge{
+      pointer-events:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      display:inline-flex;align-items:center;gap:6px;
+      padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+      background:rgba(7,12,18,.82);backdrop-filter:blur(8px);border:1px solid var(--line-strong);color:var(--ink);
+    }
+    .hud-badge.good{border-color:var(--accent-border);color:var(--accent)}
+    .hud-badge.warn{border-color:rgba(255,95,109,.55);color:#ff8f99;background:rgba(56,12,18,.86)}
+
+    .hud-top-right{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+    .cam-mini{
+      width:32px;height:32px;border-radius:8px;border:1px solid var(--line-strong);
+      background:rgba(7,12,18,.82);backdrop-filter:blur(8px);color:var(--ink-soft);
+      display:grid;place-items:center;font-family:var(--font-mono);font-size:14px;font-weight:700;
+    }
+    .cam-mini:hover{border-color:var(--accent-border);color:var(--accent)}
+
+    .orbit-hint{
+      position:absolute;bottom:12px;left:14px;
+      padding:4px 10px;border-radius:999px;font-size:11px;color:var(--muted);
+      background:rgba(7,12,18,.76);border:1px solid var(--line);pointer-events:none;
+    }
+
+    .grip-switcher{
+      position:absolute;bottom:12px;right:14px;
+      display:flex;gap:4px;padding:3px;border-radius:10px;
+      background:rgba(7,12,18,.84);backdrop-filter:blur(8px);border:1px solid var(--line-strong);
+    }
+    .grip-switcher[hidden]{display:none!important}
+    .grip-switcher button{
+      border:0;background:transparent;color:var(--muted);
+      font-size:11px;font-weight:700;padding:5px 9px;border-radius:7px;
+    }
+    .grip-switcher button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+
+    /* Transport bar under 3D stage */
+    .transport-bar{
+      padding:14px 18px;border-top:1px solid var(--line);background:rgba(0,0,0,.28);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .phase-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .phase-pill{
+      padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--slot-bg);
+      text-align:center;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;
+    }
+    .phase-pill:hover{border-color:var(--line-strong);color:var(--ink)}
+    .phase-pill.current{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent)}
+
+    .transport-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .scrubber-wrap{flex:1 1 200px;display:flex;align-items:center;gap:10px;min-width:160px}
+    .scrubber-wrap input[type="range"]{
+      flex:1;accent-color:var(--accent);height:6px;cursor:pointer;margin:0;
+    }
+    .scrubber-pct{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);min-width:38px;text-align:right}
+    .speed-group,.cam-group{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:var(--slot-bg);border:1px solid var(--line)}
+    .speed-group button,.cam-group button{
+      border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;
+      padding:5px 8px;border-radius:6px;white-space:nowrap;
+    }
+    .speed-group button[aria-pressed="true"],.cam-group button[aria-pressed="true"]{background:var(--surface-2);color:var(--accent)}
+
+    /* Coaching sidebar next to 3D stage */
+    .coach-panel{
+      border-left:1px solid var(--line);padding:22px 22px 20px;
+      display:flex;flex-direction:column;gap:16px;background:rgba(0,0,0,.16);min-width:0;
+    }
+    .coach-panel h2{font-family:var(--font-display);font-size:26px;font-weight:700;letter-spacing:-.4px;margin:4px 0 6px;line-height:1.1}
+    .coach-lead{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+    .phase-live-box{
+      padding:13px 14px;border-radius:12px;
+      background:var(--accent-soft);border:1px solid var(--accent-border);
+    }
+    .phase-live-box.mistake{background:rgba(255,95,109,.12);border-color:rgba(255,95,109,.45)}
+    .phase-live-box small{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+    .phase-live-box.mistake small{color:#ff8f99}
+    .phase-live-box strong{display:block;font-size:15px;margin:4px 0 4px;color:var(--ink)}
+    .phase-live-box p{margin:0;font-size:12px;color:var(--ink-soft);line-height:1.55}
+
+    .checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+    .checklist li{
+      display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-soft);line-height:1.5;
+      padding:9px 11px;border-radius:10px;background:var(--slot-bg);border:1px solid var(--line);
+    }
+    .check-dot{
+      width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:1px;
+      display:grid;place-items:center;font-size:11px;font-weight:800;
+      background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);
+    }
+    .coach-toggles{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+    .coach-toggles .btn{width:100%}
+
+    /* Curriculum sections below */
+    .section-block{margin-top:38px}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+    .section-head h2{font-family:var(--font-display);font-size:28px;font-weight:700;letter-spacing:-.4px;margin:4px 0 0}
+    .section-head p{margin:0;font-size:13px;color:var(--muted);max-width:540px}
+
+    /* 4-pillar summary cards */
+    .pillar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .pillar-card{
+      padding:20px;border-radius:16px;background:var(--card-bg);border:1px solid var(--line);
+      display:flex;flex-direction:column;gap:10px;
+    }
+    .pillar-card .num{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.2px}
+    .pillar-card h3{font-family:var(--font-display);font-size:21px;margin:0;color:var(--ink)}
+    .pillar-card p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+    .pillar-cue{
+      margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--slot-bg);border:1px solid var(--line);
+      font-size:12px;color:var(--muted);line-height:1.5;
+    }
+    .pillar-cue strong{color:var(--accent)}
+    .pillar-card .btn{margin-top:4px;width:100%}
+
+    /* Interactive Troubleshooter */
+    .trouble-shell{
+      display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;
+      padding:22px;border-radius:18px;background:var(--card-bg);border:1px solid var(--line);
+    }
+    .miss-list{display:flex;flex-direction:column;gap:7px}
+    .miss-btn{
+      text-align:left;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:var(--slot-bg);
+      display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink-soft);
+    }
+    .miss-btn:hover{background:var(--surface-2);color:var(--ink)}
+    .miss-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-border);color:var(--accent)}
+    .miss-btn span:last-child{font-family:var(--font-mono);font-size:11px;opacity:.75}
+    .diagnosis-card{
+      padding:22px;border-radius:14px;background:var(--slot-bg);border:1px solid var(--line);
+      display:flex;flex-direction:column;gap:14px;
+    }
+    .diagnosis-card h3{font-family:var(--font-display);font-size:24px;margin:4px 0 0;color:var(--ink)}
+    .diag-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .diag-box{padding:14px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+    .diag-box small{display:block;font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}
+    .diag-box.cause small{color:#ff8f99}
+    .diag-box.fix small{color:var(--accent)}
+    .diag-box p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+    .diag-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+
+    /* Practice Drills */
+    .drill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .drill-card{
+      padding:20px;border-radius:16px;background:var(--card-bg);border:1px solid var(--line);
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .drill-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .drill-meta span{font-family:var(--font-mono);font-size:11px;color:var(--accent);font-weight:700}
+    .drill-meta small{font-size:11px;color:var(--muted)}
+    .drill-card h3{font-family:var(--font-display);font-size:20px;margin:2px 0;color:var(--ink)}
+    .drill-card p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6}
+    .drill-goal{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .drill-goal strong{color:var(--ink)}
+
+    footer{
+      max-width:1480px;margin:12px auto 0;padding:20px 36px 28px;
+      border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+      font-size:12px;color:var(--muted);
+    }
+    .footer-brand{font-family:var(--font-display);font-weight:700;letter-spacing:2px;color:var(--ink-soft)}
+    footer a:hover{color:var(--accent)}
+
+    @media(max-width:1180px){
+      .studio-body{grid-template-columns:minmax(0,1fr) 320px}
+      .pillar-grid,.drill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:960px){
+      .studio-body{grid-template-columns:1fr}
+      .coach-panel{border-left:0;border-top:1px solid var(--line)}
+      .module-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .trouble-shell{grid-template-columns:1fr}
+    }
+    .back-short{display:none}
+    @media(max-width:680px){
+      .app-header{padding:0 14px;height:68px;gap:8px}
+      .brand{gap:8px;min-width:0}
+      .wordmark{font-size:23px}
+      .brand-mark{width:26px;height:26px}
+      .brand-sub{display:none}
+      .header-right{gap:6px;flex-shrink:0}
+      .header-right .btn{padding:6px 10px;min-height:34px;font-size:11px;gap:5px}
+      .back-full{display:none}
+      .back-short{display:inline}
+      main{padding:18px 14px 28px}
+      footer{padding:18px 14px 24px}
+      .canvas-wrap{aspect-ratio:4/3;min-height:280px}
+      .hud-top-left{top:10px;left:10px;max-width:calc(100% - 134px)}
+      .hud-top-right{top:10px;right:10px;gap:4px}
+      .cam-mini{width:28px;height:28px;font-size:13px}
+      .hud-badge{font-size:10px;padding:4px 8px}
+      .module-tabs{padding:10px;gap:6px}
+      .module-tab{padding:9px 10px;gap:8px}
+      .module-tab small{display:none}
+      .phase-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .pillar-grid,.drill-grid,.diag-cols{grid-template-columns:1fr}
+      .orbit-hint{display:none}
+      .transport-bar{padding:12px}
+      .coach-panel{padding:16px}
+      .trouble-shell{padding:14px}
+      .diagnosis-card{padding:16px}
+    }
+    @media(max-width:380px){
+      .app-header{padding:0 10px;gap:6px}
+      .wordmark{font-size:20px}
+      .brand-mark{width:22px;height:22px}
+      .header-right .btn{padding:6px 8px;font-size:10.5px}
+      .hud-top-left{max-width:calc(100% - 124px)}
+      .cam-group button{padding:5px 6px;font-size:10px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *{transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="index.html" aria-label="Back to OCHE scorekeeper">
+      <svg id="brand-mark" class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 0v8m0 24v8M0 20h8m24 0h8" stroke="currentColor" stroke-width="2"/></svg>
+      <div><div class="wordmark">OCHE<span style="color:var(--accent)">.</span></div><div class="brand-sub">3D THROWING COACH</div></div>
+    </a>
+    <div class="header-right">
+      <button type="button" class="btn" id="theme-toggle" aria-label="Switch color theme">Theme</button>
+      <a class="btn primary" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        <span class="back-full">Back to scorekeeper</span><span class="back-short">Scorekeeper</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-head" aria-labelledby="page-heading">
+      <div>
+        <span class="eyebrow">Interactive 3D Mechanics Guide</span>
+        <h1 id="page-heading">How to throw darts consistently &amp; accurately.</h1>
+        <p>Great darts is not about throwing hard—it is about repeating one calm, straight motion. Explore the interactive 3D studio below to inspect stance, finger grip, eye-to-target aiming, and the four-phase release from any angle.</p>
+      </div>
+      <div class="spec-strip" aria-label="Regulation board setup">
+        <div class="spec-chip"><small>Bullseye height</small><strong>1.73 m · 5'8"</strong></div>
+        <div class="spec-chip"><small>Oche distance</small><strong>2.37 m · 7'9¼"</strong></div>
+        <div class="spec-chip"><small>Release tilt</small><strong>+10° to +15°</strong></div>
+      </div>
+    </section>
+
+    <section class="studio-shell" id="studio" aria-label="Interactive 3D Darts Coach">
+      <div class="module-tabs" role="tablist" aria-label="3D Coaching Modules">
+        <button class="module-tab" role="tab" data-module="stance" aria-selected="false">
+          <span class="module-num">01</span>
+          <span><strong>Stance &amp; Alignment</strong><small>Zero sway, locked plane</small></span>
+        </button>
+        <button class="module-tab" role="tab" data-module="grip" aria-selected="false">
+          <span class="module-num">02</span>
+          <span><strong>The Grip</strong><small>Balance point &amp; pressure</small></span>
+        </button>
+        <button class="module-tab" role="tab" data-module="aim" aria-selected="false">
+          <span class="module-num">03</span>
+          <span><strong>Aim &amp; Sightline</strong><small>Eye → tip → Triple 20</small></span>
+        </button>
+        <button class="module-tab" role="tab" data-module="throw" aria-selected="true">
+          <span class="module-num">04</span>
+          <span><strong>Throw &amp; Release</strong><small>4-phase pendulum arc</small></span>
+        </button>
+      </div>
+
+      <div class="studio-body">
+        <div class="viewport-col">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="stage3d" aria-label="Interactive 3D darts mechanics animation. Drag to rotate the 3D view."></canvas>
+            <div class="hud-top-left">
+              <span class="hud-badge good" id="hud-mode-badge">Pro Form</span>
+              <span class="hud-badge" id="hud-phase-badge">01 · Aim</span>
+            </div>
+            <div class="hud-top-right">
+              <button type="button" class="cam-mini" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="cam-mini" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" class="cam-mini" id="cam-reset" aria-label="Reset camera" title="Reset 3D view">↺</button>
+            </div>
+            <div class="orbit-hint">Drag to orbit 3D · Scroll to zoom</div>
+            <div class="grip-switcher" id="grip-switcher" role="group" aria-label="Grip style" hidden>
+              <button type="button" data-grip="2" aria-pressed="false">2-Finger</button>
+              <button type="button" data-grip="3" aria-pressed="true">3-Finger</button>
+              <button type="button" data-grip="4" aria-pressed="false">4-Finger</button>
+            </div>
+          </div>
+
+          <div class="transport-bar">
+            <div class="phase-track" id="phase-track" role="group" aria-label="Jump to throw phase">
+              <button type="button" class="phase-pill current" data-jump="0.10">1. Aim</button>
+              <button type="button" class="phase-pill" data-jump="0.36">2. Drawback</button>
+              <button type="button" class="phase-pill" data-jump="0.58">3. Release</button>
+              <button type="button" class="phase-pill" data-jump="0.80">4. Follow-Through</button>
+            </div>
+            <div class="transport-row">
+              <button type="button" class="btn primary" id="play-btn" aria-pressed="true">
+                <span id="play-icon">❚❚</span> <span id="play-label">Pause</span>
+              </button>
+              <div class="scrubber-wrap">
+                <input type="range" id="scrubber" min="0" max="1000" value="0" aria-label="Animation progress">
+                <span class="scrubber-pct" id="scrubber-pct">0%</span>
+              </div>
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <button type="button" data-speed="0.25" aria-pressed="false">0.25×</button>
+                <button type="button" data-speed="0.5" aria-pressed="true">0.5×</button>
+                <button type="button" data-speed="1" aria-pressed="false">1×</button>
+              </div>
+              <div class="cam-group" role="group" aria-label="Camera angle presets">
+                <button type="button" data-cam="default" aria-pressed="true">Auto</button>
+                <button type="button" data-cam="side" aria-pressed="false">Side</button>
+                <button type="button" data-cam="rear" aria-pressed="false">Aim POV</button>
+                <button type="button" data-cam="top" aria-pressed="false">Overhead</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="coach-panel" aria-live="polite">
+          <div>
+            <span class="eyebrow" id="coach-kicker">Module 04 · Complete Throw</span>
+            <h2 id="coach-title">Pendulum Throw &amp; Follow-Through</h2>
+            <p class="coach-lead" id="coach-lead"></p>
+          </div>
+
+          <div class="phase-live-box" id="phase-live-box">
+            <small id="phase-live-label">Current phase</small>
+            <strong id="phase-live-title">Aim &amp; Lock</strong>
+            <p id="phase-live-desc"></p>
+          </div>
+
+          <ul class="checklist" id="coach-checklist"></ul>
+
+          <div class="coach-toggles">
+            <button type="button" class="btn" id="mistake-btn" aria-pressed="false">Compare common mistake</button>
+            <button type="button" class="btn active-toggle" id="guides-btn" aria-pressed="true">3D biomechanics guides: ON</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="pillars-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Step-by-step fundamentals</span>
+          <h2 id="pillars-heading">The 4 pillars of repeatable accuracy</h2>
+        </div>
+        <p>Every consistent dart player isolates the elbow as a single hinge and removes unnecessary movement from the feet, hips, shoulder, and wrist.</p>
+      </div>
+      <div class="pillar-grid">
+        <article class="pillar-card">
+          <span class="num">01 / STANCE</span>
+          <h3>Plant &amp; align once</h3>
+          <p>Place your throwing-side foot flush against the oche angled 45°–60° sideways so your dominant eye, shoulder, and elbow stack in one vertical line pointing straight at the 20.</p>
+          <div class="pillar-cue"><strong>Key feel:</strong> Put ~70% of your weight on the front foot. Back foot is only a kickstand—never step or lean mid-throw.</div>
+          <button type="button" class="btn" data-watch="stance">Watch Stance in 3D ↑</button>
+        </article>
+        <article class="pillar-card">
+          <span class="num">02 / GRIP</span>
+          <h3>Hold near the balance point</h3>
+          <p>Rest the thumb just behind the dart's center of gravity, with index and middle fingers lightly guiding from above and beside. Keep unused fingers relaxed and clear of the flight.</p>
+          <div class="pillar-cue"><strong>Key feel:</strong> "Hold it like a potato chip"—firm enough not to slip, light enough never to crush. Tip tilted 10°–15° up.</div>
+          <button type="button" class="btn" data-watch="grip">Inspect 3D Grip ↑</button>
+        </article>
+        <article class="pillar-card">
+          <span class="num">03 / AIM</span>
+          <h3>Sightline, then freeze the elbow</h3>
+          <p>Raise the forearm until your dominant eye, the dart tip, and your exact target bed (not just the big wedge—pick a tiny sisal fiber!) line up in one vertical plane.</p>
+          <div class="pillar-cue"><strong>Key feel:</strong> Pull straight back toward your eye or cheek without flaring your elbow sideways. Your upper arm stays motionless.</div>
+          <button type="button" class="btn" data-watch="aim">View Aim POV in 3D ↑</button>
+        </article>
+        <article class="pillar-card">
+          <span class="num">04 / THROW</span>
+          <h3>Smooth arc &amp; full follow-through</h3>
+          <p>Accelerate smoothly forward from the elbow, release cleanly before full extension, and let the hand finish pointing straight down at the target until the dart thuds into the board.</p>
+          <div class="pillar-cue"><strong>Key feel:</strong> "Reach into the cookie jar." Cutting your follow-through short is the #1 cause of darts dropping low.</div>
+          <button type="button" class="btn" data-watch="throw">Play 4-Phase Throw ↑</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="trouble-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Instant miss diagnostics</span>
+          <h2 id="trouble-heading">Fix your miss in 10 seconds</h2>
+        </div>
+        <p>Select where your darts keep drifting to see the exact mechanical root cause and load the matching 3D comparison.</p>
+      </div>
+      <div class="trouble-shell">
+        <div class="miss-list" id="miss-list" role="group" aria-label="Select miss pattern"></div>
+        <div class="diagnosis-card" id="diagnosis-card" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="drills-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">15-minute daily routine</span>
+          <h2 id="drills-heading">Drills that actually build muscle memory</h2>
+        </div>
+        <p>Practice grouping before chasing points. Once three darts consistently land within a thumb's width, shifting your aim to any bed becomes effortless.</p>
+      </div>
+      <div class="drill-grid">
+        <article class="drill-card">
+          <div class="drill-meta"><span>DRILL 01</span><small>3 mins</small></div>
+          <h3>The Grouping Drill</h3>
+          <p>Throw your first dart anywhere near the 20. Ignore the score—your ONLY goal for darts 2 and 3 is to touch or stack right beside dart 1 using the exact same rhythm.</p>
+          <div class="drill-goal"><strong>Benchmark:</strong> All 3 darts inside a 4 cm circle.</div>
+        </article>
+        <article class="drill-card">
+          <div class="drill-meta"><span>DRILL 02</span><small>4 mins</small></div>
+          <h3>Around the Clock</h3>
+          <p>Hit singles 1 through 20 in order, finishing on bullseye. Forces smooth shoulder-height adjustments across high, middle, and low targets without shifting your feet.</p>
+          <div class="drill-goal"><strong>Benchmark:</strong> Complete 1–20 + Bull in under 36 darts.</div>
+        </article>
+        <article class="drill-card">
+          <div class="drill-meta"><span>DRILL 03</span><small>5 mins</small></div>
+          <h3>60 Darts at 20</h3>
+          <p>Throw 20 visits strictly at the 20 bed. Score 1 pt for Single 20, 3 pts for Triple 20, 0 for 1s or 5s. Focus on keeping your elbow completely still between darts.</p>
+          <div class="drill-goal"><strong>Benchmark:</strong> 45+ points (solid), 65+ points (league).</div>
+        </article>
+        <article class="drill-card">
+          <div class="drill-meta"><span>DRILL 04</span><small>3 mins</small></div>
+          <h3>Favorite Doubles Loop</h3>
+          <p>Practice D20 → D16 → D10 → D8 with one visit each. Double-out finishes decide 301 games—use the exact same full follow-through on doubles as on triples.</p>
+          <div class="drill-goal"><strong>Benchmark:</strong> Hit at least 2 of the 4 doubles in 12 darts.</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="footer-brand">OCHE · 3D THROWING COACH</span>
+    <div>100% offline interactive 3D · <a href="index.html">Return to 301 Match Room ↗</a></div>
+  </footer>
+
+  <script>
+  'use strict';
+  const STORAGE_KEY = 'oche.301.v1';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // --- Theme Sync with OCHE ---
+  const brandMarks = {
+    classic: '<circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="currentColor"/><path d="M20 0v8m0 24v8M0 20h8m24 0h8" stroke="currentColor" stroke-width="2"/>',
+    christmas: '<circle cx="20" cy="20" r="16.5" stroke="#1fa86e" stroke-width="2.6" stroke-dasharray="4 2"/><circle cx="20" cy="20" r="11" stroke="currentColor" stroke-width="1.8"/><path d="M20 14.5 21.6 18.2 25.5 18.5 22.5 21 23.4 24.9 20 22.8 16.6 24.9 17.5 21 14.5 18.5 18.4 18.2Z" fill="currentColor"/><circle cx="20" cy="4.2" r="2.2" fill="#e63949"/><circle cx="16.5" cy="5.5" r="1.8" fill="#e63949"/><circle cx="23.5" cy="5.5" r="1.8" fill="#e63949"/>'
+  };
+  let currentTheme = 'christmas';
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved?.settings?.theme === 'classic' || saved?.settings?.theme === 'christmas') currentTheme = saved.settings.theme;
+  } catch (e) {}
+
+  function applyTheme(t) {
+    currentTheme = t;
+    document.documentElement.dataset.theme = t;
+    document.getElementById('brand-mark').innerHTML = brandMarks[t] || brandMarks.classic;
+    document.getElementById('theme-toggle').textContent = t === 'christmas' ? 'Christmas' : 'Classic';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === 'christmas' ? '#06110d' : '#090c11';
+  }
+  applyTheme(currentTheme);
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const next = currentTheme === 'christmas' ? 'classic' : 'christmas';
+    applyTheme(next);
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') {
+        saved.settings = { ...saved.settings, theme: next };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      }
+    } catch (e) {}
+  });
+
+  // --- Coaching Data ---
+  const MODULES = {
+    stance: {
+      kicker: 'Module 01 · The Foundation',
+      title: 'Stance & Vertical Alignment',
+      lead: 'Accuracy starts from the floor up. Lock your feet at the 2.37 m oche so your body acts like a tripod—zero lean, zero sway.',
+      goodBadge: 'Balanced Tripod Stance',
+      mistakeBadge: 'Mistake: Body Sway & Leaning',
+      checklist: [
+        'Plant your dominant-side foot flush against the oche at a 45°–60° angle.',
+        'Put ~70% of your weight on your front foot; keep your back heel light for balance.',
+        'Align your dominant eye, throwing shoulder, and elbow on one straight vertical plane to T20.',
+        'Keep your torso and head completely frozen from the first dart to the third.'
+      ],
+      mistakeInfo: {
+        label: 'Common mistake active',
+        title: 'Swaying torso & leaning past the line',
+        desc: 'Rocking forward or sideways shifts the vertical throw plane by several centimeters—turning a centered 20 into a wild 5 or 1.'
+      },
+      phases: [
+        { max: 0.35, label: 'Step 1 · Foot anchor', title: 'Front foot at 45° on the oche', desc: 'Place the edge of your front shoe cleanly behind the 2.37 m line, aligned with the center of the board.' },
+        { max: 0.7, label: 'Step 2 · Weight lock', title: '70% front / 30% back balance', desc: 'Settle comfortably forward without straining your knee. Your hips and shoulders should stay completely quiet.' },
+        { max: 1.01, label: 'Step 3 · Vertical plane', title: 'Eye → Shoulder → Elbow → T20', desc: 'Notice the glowing green-gold plane connecting your shoulder hinge directly through the bullseye and Triple 20.' }
+      ],
+      cam: { yaw: 0.72, pitch: 0.22, dist: 3.85, target: [0.95, 1.32, 0] }
+    },
+    grip: {
+      kicker: 'Module 02 · Hold & Balance',
+      title: 'The Relaxed Pencil Grip',
+      lead: 'A consistent release requires a light, repeatable grip near the dart\'s center of gravity—never a tight squeeze.',
+      goodBadge: 'Light Grip · +12° Tip Up',
+      mistakeBadge: 'Mistake: White-Knuckle Death Grip',
+      checklist: [
+        'Find the dart\'s balance point and place your thumb just behind/underneath it.',
+        'Rest your index finger (and middle finger for a 3-finger grip) lightly on top/side of the barrel.',
+        'Keep the steel tip tilted slightly upward (+10° to +15°)—never pointing down.',
+        'Use just enough tension so the dart cannot slip ("hold it like a potato chip").'
+      ],
+      mistakeInfo: {
+        label: 'Common mistake active',
+        title: 'Squeezing too hard & nose-down tilt',
+        desc: 'A tight death-grip makes the dart stick to your fingers during release, dragging the point downward and causing erratic wobble.'
+      },
+      phases: [
+        { max: 0.35, label: 'Cue 1 · Balance point', title: 'Thumb just behind center of mass', desc: 'Watch the glowing ring on the barrel—placing your thumb slightly behind it keeps the dart naturally stable in flight.' },
+        { max: 0.7, label: 'Cue 2 · Upward angle', title: 'Tip angled 12° upward', desc: 'An upward tip follows the natural parabola of the throw so the dart lands cleanly at a slight upward entry angle.' },
+        { max: 1.01, label: 'Cue 3 · Relaxed fingers', title: 'Zero tension on release', desc: 'Keep unused fingers softly curled away from the shaft and flights so nothing clips the dart as it leaves your hand.' }
+      ],
+      cam: { yaw: 0.58, pitch: 0.24, dist: 1.35, target: [0.02, 0.04, 0] }
+    },
+    aim: {
+      kicker: 'Module 03 · Sightline Lock',
+      title: 'Eye → Tip → Target Alignment',
+      lead: 'Look through the dart tip straight onto one tiny spot on Triple 20, then pull straight back along that exact vertical rail.',
+      goodBadge: 'Locked Sightline Plane',
+      mistakeBadge: 'Mistake: Elbow Flare Off-Plane',
+      checklist: [
+        'Focus your eyes sharply on the target bed (T20)—let the dart sit slightly soft in your foreground.',
+        'Keep your upper arm parallel to the floor so your elbow stays pinned as a fixed hinge.',
+        'Pull the dart straight back toward your dominant eye or cheek—never out beside your ear.',
+        'Pause a split second at the top of your aim before starting a smooth drawback.'
+      ],
+      mistakeInfo: {
+        label: 'Common mistake active',
+        title: 'Elbow flaring sideways during drawback',
+        desc: 'When your elbow drifts outward, the forearm leaves the sightline plane—forcing a last-second correction that sprays darts into the 1s and 5s.'
+      },
+      phases: [
+        { max: 0.33, label: 'Cue 1 · Sightline lock', title: 'Align dominant eye, tip & T20', desc: 'Notice the glowing laser passing cleanly from eye through the dart tip straight into the glowing Triple 20 ring.' },
+        { max: 0.72, label: 'Cue 2 · Straight drawback', title: 'Pull directly along the plane', desc: 'Only your elbow bends. The dart retracts straight back along the glowing vertical rail toward your eye line.' },
+        { max: 1.01, label: 'Cue 3 · Ready to launch', title: 'Elbow stays pinned in space', desc: 'Because the elbow never moved left, right, or down, swinging forward automatically sends the dart down the exact sightline.' }
+      ],
+      cam: { yaw: 2.84, pitch: 0.12, dist: 1.95, target: [1.25, 1.72, 0.02] }
+    },
+    throw: {
+      kicker: 'Module 04 · Complete 4-Phase Throw',
+      title: 'Pendulum Throw & Follow-Through',
+      lead: 'Think of your forearm as a smooth pendulum pivoting from one fixed elbow hinge—accelerate cleanly, release early, and point all the way through.',
+      goodBadge: 'Clean 4-Phase Arc → T20',
+      mistakeBadge: 'Mistake: Elbow Drop & Short Snatch',
+      checklist: [
+        'Aim & Drawback: Keep your upper arm completely still while pulling smoothly back.',
+        'Accelerate: Drive smoothly forward—speed comes from fluid timing, not brute muscle.',
+        'Release Window: Open fingers cleanly around the 10–11 o\'clock mark while the forearm is rising.',
+        'Follow-Through: Extend fully with fingers relaxed downward until the dart hits the board.'
+      ],
+      mistakeInfo: {
+        label: 'Common mistake active',
+        title: 'Dropping the elbow & snatching back early',
+        desc: 'Dropping the elbow before release lowers the launch trajectory, and pulling your hand back early drags the dart down into the bottom of the board.'
+      },
+      phases: [
+        { max: 0.24, label: 'Phase 1 · Aim (0–24%)', title: 'Set the hinge & lock onto T20', desc: 'Elbow sits high and steady; forearm aligned vertically with the dart tip angled ~12° upward toward Triple 20.' },
+        { max: 0.48, label: 'Phase 2 · Drawback (24–48%)', title: 'Controlled vertical pullback', desc: 'Flex only at the elbow—pull back smoothly to the exact same repeatable anchor point near your eye/cheek.' },
+        { max: 0.65, label: 'Phase 3 · Accelerate & Release (48–65%)', title: 'Smooth drive through release window', desc: 'Accelerate smoothly forward with a crisp relaxed wrist snap. Fingers open cleanly inside the glowing release zone!' },
+        { max: 1.01, label: 'Phase 4 · Follow-Through (65–100%)', title: 'Point straight at the target', desc: 'Finish with arm fully extended and fingers softly pointing down ("cookie jar") while the dart arcs cleanly into T20.' }
+      ],
+      cam: { yaw: 1.32, pitch: 0.16, dist: 3.15, target: [1.08, 1.74, 0] }
+    }
+  };
+
+  const MISS_DIAGNOSES = [
+    {
+      id: 'low', label: 'Darts keep dropping low', tag: 'Under target',
+      title: 'Dropping below your target bed',
+      cause: 'Usually caused by dropping your elbow during the forward stroke, releasing too late, or stopping your arm short instead of following through.',
+      fix: 'Keep your elbow pinned slightly higher than feels natural and hold your full follow-through ("reach into the cookie jar") until you hear the dart hit.',
+      module: 'throw', mistake: true
+    },
+    {
+      id: 'high', label: 'Darts keep flying too high', tag: 'Over target',
+      title: 'Sailing above the target',
+      cause: 'Releasing too early on the upward swing, throwing with excessive arm force, or lifting the shoulder as you accelerate.',
+      fix: 'Slow your drawback down by 30%, relax your shoulder, and let a smooth pendulum rhythm carry the dart instead of forcing speed.',
+      module: 'throw', mistake: false
+    },
+    {
+      id: 'left', label: 'Drifting left (into the 5s)', tag: 'Left miss',
+      title: 'Consistent drift into the 5 segment',
+      cause: 'Your elbow is flaring out during drawback, or your wrist is twisting inward across your body at the moment of release.',
+      fix: 'Check your vertical sightline plane from behind—pull the dart straight back toward your dominant eye and finish with your palm facing directly at the board.',
+      module: 'aim', mistake: true
+    },
+    {
+      id: 'right', label: 'Drifting right (into the 1s)', tag: 'Right miss',
+      title: 'Consistent drift into the 1 segment',
+      cause: 'Your fingers are releasing unevenly (often the middle or ring finger clipping the barrel late) or your stance shoulder is turned too open.',
+      fix: 'Lighten your grip pressure so all fingers open together cleanly, and align your front foot + dominant shoulder straight toward the 20.',
+      module: 'grip', mistake: true
+    },
+    {
+      id: 'wobble', label: 'Dart wobbles or fish-tails', tag: 'Unstable flight',
+      title: 'Wobbling or nose-diving in the air',
+      cause: 'Gripping too far back or too tightly ("death grip"), tilting the point downward at aim, or flicking the dart sideways with the thumb.',
+      fix: 'Rest your thumb just behind the barrel\'s balance point, tilt the steel tip +12° upward, and use crisp light finger pressure.',
+      module: 'grip', mistake: true
+    },
+    {
+      id: 'scatter', label: 'Scattered all over the board', tag: 'Inconsistent',
+      title: 'Wide vertical and horizontal spread',
+      cause: 'Moving feet, swaying upper body, rushing between darts, or changing your drawback depth from throw to throw.',
+      fix: 'Freeze your stance (70% front foot), pause briefly before each throw, and spend 5 minutes on the Grouping Drill ignoring score completely.',
+      module: 'stance', mistake: true
+    }
+  ];
+
+  // --- State ---
+  const state = {
+    module: 'throw',
+    playing: !reducedMotion,
+    speed: 0.5,
+    t: reducedMotion ? 0.58 : 0.0,
+    mistake: false,
+    guides: true,
+    gripStyle: 3,
+    camPreset: 'default',
+    // Live camera (smoothly lerped toward targetCam)
+    cam: { yaw: 1.32, pitch: 0.16, dist: 3.15, target: [1.08, 1.74, 0] },
+    targetCam: { yaw: 1.32, pitch: 0.16, dist: 3.15, target: [1.08, 1.74, 0] },
+    dragging: false,
+    lastPointer: { x: 0, y: 0 },
+    missId: 'low'
+  };
+
+  // --- Minimal Zero-Dependency 3D Math & Painter's Canvas Engine ---
+  const V = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+    mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    len: a => Math.hypot(a[0], a[1], a[2]) || 1e-6,
+    norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1e-6; return [a[0] / l, a[1] / l, a[2] / l]; },
+    lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]
+  };
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const smoothstep = (e0, e1, x) => { const u = clamp((x - e0) / (e1 - e0), 0, 1); return u * u * (3 - 2 * u); };
+
+  const canvas = document.getElementById('stage3d');
+  const ctx = canvas.getContext('2d');
+  let W = 800, H = 500, DPR = 1;
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(260, Math.round(rect.width));
+    H = Math.max(240, Math.round(rect.height));
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function buildCamera() {
+    const { yaw, pitch, dist, target } = state.cam;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    // Camera eye orbits around target
+    const eye = [
+      target[0] + dist * cp * cy,
+      target[1] + dist * sp,
+      target[2] + dist * cp * sy
+    ];
+    const forward = V.norm(V.sub(target, eye));
+    const worldUp = [0, 1, 0];
+    const right = V.norm(V.cross(forward, worldUp));
+    const up = V.cross(right, forward);
+    const focal = Math.min(W, H) * 1.18;
+    return {
+      eye, forward, right, up, focal,
+      project(p) {
+        const rel = V.sub(p, eye);
+        const z = V.dot(rel, forward);
+        if (z < 0.08) return null;
+        const x = V.dot(rel, right);
+        const y = V.dot(rel, up);
+        const scale = focal / z;
+        return { sx: W * 0.5 + x * scale, sy: H * 0.5 - y * scale, z, scale };
+      }
+    };
+  }
+
+  function themeColors() {
+    const xmas = currentTheme === 'christmas';
+    return {
+      accent: xmas ? '#ffd35c' : '#c8ff4d',
+      accentRgb: xmas ? '255,211,92' : '200,255,77',
+      cyan: xmas ? '#63f2e6' : '#38f2d8',
+      danger: '#ff5f6d',
+      bgTop: xmas ? '#0d2219' : '#121925',
+      bgBot: xmas ? '#050e0a' : '#070a0f',
+      grid: xmas ? 'rgba(255,226,158,0.09)' : 'rgba(148,163,184,0.1)',
+      boardDark: xmas ? '#101c17' : '#181f29',
+      boardLight: xmas ? '#f3ebd4' : '#ebe5d1',
+      boardRed: xmas ? '#dc2f3c' : '#e24a42',
+      boardGreen: xmas ? '#158f5c' : '#1da87c',
+      rim: xmas ? '#10241b' : '#141b25',
+      skin: '#e5b28a',
+      skinHi: '#fae0c8',
+      skinShade: '#b57b55',
+      skinDeep: '#7d4c32',
+      nail: '#f8e2d8',
+      hair: '#2a1f1a',
+      hairHi: '#544036',
+      hairDeep: '#140e0b',
+      shirt: xmas ? '#b42836' : '#263952',
+      shirtHi: xmas ? '#e04756' : '#446287',
+      shirtDeep: xmas ? '#5b111a' : '#111b29',
+      pants: xmas ? '#1d342a' : '#1c2635',
+      pantsHi: xmas ? '#345748' : '#36475e',
+      pantsDeep: xmas ? '#0c1813' : '#0c1118',
+      dartFlight: xmas ? '#e63949' : '#c8ff4d',
+      dartFlight2: xmas ? '#199460' : '#38f2d8'
+    };
+  }
+
+  // Color shading helper for 3D lit polygonal surfaces
+  function hexToRgb(hex) {
+    const n = parseInt(hex.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function shadeHex(hex, factor, warm = 0) {
+    const [r, g, b] = hexToRgb(hex);
+    const cr = clamp(Math.round(r * factor + warm * 22), 0, 255);
+    const cg = clamp(Math.round(g * factor + warm * 10), 0, 255);
+    const cb = clamp(Math.round(b * factor), 0, 255);
+    return `rgb(${cr},${cg},${cb})`;
+  }
+  const KEY_LIGHT = V.norm([0.38, 0.76, -0.52]);
+  const FILL_LIGHT = V.norm([-0.55, 0.30, 0.78]);
+
+  // Draw queue for proper 3D Painter's Z-sorting
+  function createScene(cam) {
+    const items = [];
+    const labels = [];
+
+    function push(z, fn) { items.push({ z, fn }); }
+
+    function line3D(a, b, color, width = 1.5, dash = null, zBias = 0) {
+      const pa = cam.project(a), pb = cam.project(b);
+      if (!pa || !pb) return;
+      push((pa.z + pb.z) * 0.5 + zBias, () => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        if (dash) ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(pa.sx, pa.sy);
+        ctx.lineTo(pb.sx, pb.sy);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function poly3D(pts, fill, stroke = null, strokeW = 1, zBias = 0) {
+      const proj = pts.map(p => cam.project(p));
+      if (proj.some(p => !p)) return;
+      const zAvg = proj.reduce((s, p) => s + p.z, 0) / proj.length + zBias;
+      push(zAvg, () => {
+        ctx.beginPath();
+        ctx.moveTo(proj[0].sx, proj[0].sy);
+        for (let i = 1; i < proj.length; i++) ctx.lineTo(proj[i].sx, proj[i].sy);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeW; ctx.stroke(); }
+      });
+    }
+
+    function litPoly3D(pts, baseHex, warm = 0.2, zBias = 0, stroke = null) {
+      const e1 = V.sub(pts[1], pts[0]);
+      const e2 = V.sub(pts[2], pts[0]);
+      let n = V.norm(V.cross(e1, e2));
+      const center = pts.reduce((a, p) => V.add(a, p), [0, 0, 0]).map(v => v / pts.length);
+      const toCam = V.norm(V.sub(cam.eye, center));
+      if (V.dot(n, toCam) < 0) n = V.mul(n, -1);
+      const ndl = Math.max(0, V.dot(n, KEY_LIGHT));
+      const fill = Math.max(0, V.dot(n, FILL_LIGHT));
+      const rim = Math.max(0, V.dot(n, toCam));
+      const lum = 0.64 + ndl * 0.34 + fill * 0.12 + rim * 0.12;
+      const col = shadeHex(baseHex, lum, warm * (1 - ndl) * 0.6);
+      poly3D(pts, col, stroke === 'self' ? col : stroke, stroke === 'self' ? 0.85 : 0.5, zBias);
+    }
+
+    // Smooth lofted 3D anatomical tube/torso/palm between elliptical cross-sections
+    function loft3D(rings, baseHex, warm = 0.2, segs = 12, capEnds = true) {
+      const ringPts = rings.map(r => {
+        const pts = [];
+        for (let i = 0; i < segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const p = V.add(r.c, V.add(V.mul(r.u, Math.cos(a) * r.rx), V.mul(r.v, Math.sin(a) * r.ry)));
+          pts.push(p);
+        }
+        return pts;
+      });
+      for (let k = 0; k < ringPts.length - 1; k++) {
+        for (let i = 0; i < segs; i++) {
+          const j = (i + 1) % segs;
+          litPoly3D([ringPts[k][i], ringPts[k][j], ringPts[k + 1][j], ringPts[k + 1][i]], baseHex, warm, 0, 'self');
+        }
+      }
+      if (capEnds && ringPts.length) {
+        litPoly3D(ringPts[0], baseHex, warm, 0.002, 'self');
+        litPoly3D(ringPts.at(-1), baseHex, warm, 0.002, 'self');
+      }
+    }
+
+    function sphere3D(center, radius, color, hiColor = '#ffffff', glow = null, zBias = 0, deepColor = 'rgba(14,18,24,0.85)') {
+      const p = cam.project(center);
+      if (!p) return;
+      const r = Math.max(1.5, radius * p.scale);
+      push(p.z + zBias, () => {
+        if (glow) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r * 2.1, 0, Math.PI * 2);
+          const gg = ctx.createRadialGradient(p.sx, p.sy, r * 0.2, p.sx, p.sy, r * 2.1);
+          gg.addColorStop(0, glow);
+          gg.addColorStop(1, 'transparent');
+          ctx.fillStyle = gg;
+          ctx.fill();
+          ctx.restore();
+        }
+        const g = ctx.createRadialGradient(p.sx - r * 0.34, p.sy - r * 0.36, r * 0.08, p.sx, p.sy, r);
+        g.addColorStop(0, hiColor);
+        g.addColorStop(0.56, color);
+        g.addColorStop(1, deepColor);
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+      });
+    }
+
+    function capsule3D(a, b, rA, rB, color, hiColor = '#ffffff', outline = 'rgba(20,12,8,0.22)', deepColor = 'rgba(14,18,24,0.82)', zBias = 0) {
+      const pa = cam.project(a), pb = cam.project(b);
+      if (!pa || !pb) return;
+      const ra = Math.max(1.4, rA * pa.scale), rb = Math.max(1.4, rB * pb.scale);
+      const zAvg = (pa.z + pb.z) * 0.5 + zBias;
+      push(zAvg, () => {
+        const dx = pb.sx - pa.sx, dy = pb.sy - pa.sy;
+        const len = Math.hypot(dx, dy);
+        if (len < 0.6) {
+          const rMax = Math.max(ra, rb);
+          const g = ctx.createRadialGradient(pa.sx - rMax * 0.3, pa.sy - rMax * 0.3, rMax * 0.1, pa.sx, pa.sy, rMax);
+          g.addColorStop(0, hiColor);
+          g.addColorStop(0.58, color);
+          g.addColorStop(1, deepColor);
+          ctx.beginPath();
+          ctx.arc(pa.sx, pa.sy, rMax, 0, Math.PI * 2);
+          ctx.fillStyle = g;
+          ctx.fill();
+          return;
+        }
+        const nx = -dy / len, ny = dx / len;
+        // Align shading side smoothly toward upper-left key light
+        const flip = (nx * -0.55 + ny * -0.83) < 0 ? -1 : 1;
+        const lx = nx * flip, ly = ny * flip;
+        const rMid = (ra + rb) * 0.5;
+        const gx0 = (pa.sx + pb.sx) * 0.5 + lx * rMid * 0.72;
+        const gy0 = (pa.sy + pb.sy) * 0.5 + ly * rMid * 0.72;
+        const gx1 = (pa.sx + pb.sx) * 0.5 - lx * rMid * 0.96;
+        const gy1 = (pa.sy + pb.sy) * 0.5 - ly * rMid * 0.96;
+        const grad = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+        grad.addColorStop(0, hiColor);
+        grad.addColorStop(0.42, color);
+        grad.addColorStop(1, deepColor);
+
+        ctx.beginPath();
+        ctx.moveTo(pa.sx + nx * ra, pa.sy + ny * ra);
+        ctx.lineTo(pb.sx + nx * rb, pb.sy + ny * rb);
+        ctx.arc(pb.sx, pb.sy, rb, Math.atan2(ny, nx), Math.atan2(-ny, -nx), true);
+        ctx.lineTo(pa.sx - nx * ra, pa.sy - ny * ra);
+        ctx.arc(pa.sx, pa.sy, ra, Math.atan2(-ny, -nx), Math.atan2(ny, nx), true);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+        if (outline) { ctx.strokeStyle = outline; ctx.lineWidth = 0.75; ctx.stroke(); }
+      });
+    }
+
+    function ring3D(center, normal, radius, color, width = 2, segs = 28, zBias = 0) {
+      const n = V.norm(normal);
+      const ref = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+      const u = V.norm(V.cross(n, ref));
+      const v = V.cross(n, u);
+      const pts = [];
+      for (let i = 0; i <= segs; i++) {
+        const ang = (i / segs) * Math.PI * 2;
+        const p = V.add(center, V.add(V.mul(u, Math.cos(ang) * radius), V.mul(v, Math.sin(ang) * radius)));
+        const pr = cam.project(p);
+        if (pr) pts.push(pr);
+      }
+      if (pts.length < 2) return;
+      const zAvg = pts.reduce((s, p) => s + p.z, 0) / pts.length + zBias;
+      push(zAvg, () => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].sx, pts[0].sy);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].sx, pts[i].sy);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      });
+    }
+
+    function label3D(pos, text, color = '#ffffff', offsetY = -18) {
+      const p = cam.project(pos);
+      if (!p) return;
+      labels.push({ sx: p.sx, sy: p.sy + offsetY, text, color });
+    }
+
+    function render() {
+      items.sort((a, b) => b.z - a.z);
+      for (const item of items) item.fn();
+      // Draw crisp floating 3D callout pills on top
+      ctx.save();
+      ctx.font = '700 11px "Segoe UI", system-ui, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (const lb of labels) {
+        const padX = 8, h = 21;
+        const tw = ctx.measureText(lb.text).width;
+        const x = clamp(lb.sx - tw * 0.5 - padX, 10, W - tw - padX * 2 - 10);
+        const y = clamp(lb.sy - h * 0.5, 44, H - h - 38);
+        ctx.fillStyle = 'rgba(7,12,18,0.86)';
+        ctx.strokeStyle = lb.color;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.roundRect(x, y, tw + padX * 2, h, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = lb.color;
+        ctx.fillText(lb.text, x + padX, y + h * 0.5 + 0.5);
+      }
+      ctx.restore();
+    }
+
+    return { line3D, poly3D, litPoly3D, loft3D, sphere3D, capsule3D, ring3D, label3D, render };
+  }
+
+  // --- Shared 3D Props ---
+  function drawStudioFloor(scene, tc, boardX) {
+    for (let x = -0.8; x <= boardX + 0.4; x += 0.4) {
+      scene.line3D([x, 0, -1.2], [x, 0, 1.2], tc.grid, 1, null, 2);
+    }
+    for (let z = -1.2; z <= 1.21; z += 0.4) {
+      scene.line3D([-0.8, 0, z], [boardX + 0.4, 0, z], tc.grid, 1, null, 2);
+    }
+    // Soft floor cast shadow under thrower
+    const sh = [];
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2;
+      sh.push([-0.14 + Math.cos(a) * 0.34, 0.003, -0.06 + Math.sin(a) * 0.24]);
+    }
+    scene.poly3D(sh, 'rgba(0,0,0,0.42)', null, 0, 0.4);
+    // Oche throw line at x = 0
+    scene.poly3D([[0, 0.004, -0.58], [0.055, 0.004, -0.58], [0.055, 0.004, 0.58], [0, 0.004, 0.58]], tc.accent, null, 0, 0.2);
+    // Center target floor tape
+    scene.line3D([0.05, 0.005, 0], [boardX, 0.005, 0], `rgba(${tc.accentRgb},0.42)`, 2, [6, 6], 0.1);
+  }
+
+  function drawDartboard3D(scene, tc, bx, by, bz, highlightT20 = true) {
+    const outerR = 0.232;
+    const playR = 0.172;
+    const boardPt = (r, ang, dx = 0) => [bx + dx, by + r * Math.cos(ang), bz + r * Math.sin(ang)];
+
+    const rimPts = [];
+    for (let i = 0; i < 32; i++) rimPts.push(boardPt(outerR, (i / 32) * Math.PI * 2, 0.025));
+    scene.poly3D(rimPts, '#05080b', null, 0, 0.04);
+
+    const bezelPts = [];
+    for (let i = 0; i < 32; i++) bezelPts.push(boardPt(outerR, (i / 32) * Math.PI * 2, 0.006));
+    scene.poly3D(bezelPts, tc.rim, `rgba(${tc.accentRgb},0.55)`, 1.6, 0.02);
+
+    const segStep = (Math.PI * 2) / 20;
+    for (let i = 0; i < 20; i++) {
+      const a0 = i * segStep - segStep * 0.5;
+      const a1 = a0 + segStep;
+      const dark = i % 2 === 0;
+      const singleC = dark ? tc.boardDark : tc.boardLight;
+      const ringC = dark ? tc.boardRed : tc.boardGreen;
+
+      const wedge = [boardPt(0.018, a0), boardPt(playR, a0), boardPt(playR, a1), boardPt(0.018, a1)];
+      scene.poly3D(wedge, singleC, 'rgba(255,255,255,0.12)', 0.5, 0.01);
+
+      const tQuad = [boardPt(0.095, a0, -0.002), boardPt(0.112, a0, -0.002), boardPt(0.112, a1, -0.002), boardPt(0.095, a1, -0.002)];
+      const isT20 = i === 0 && highlightT20;
+      scene.poly3D(tQuad, isT20 ? tc.accent : ringC, isT20 ? '#ffffff' : 'rgba(255,255,255,0.2)', isT20 ? 1.8 : 0.6, -0.004);
+
+      const dQuad = [boardPt(0.156, a0, -0.002), boardPt(playR, a0, -0.002), boardPt(playR, a1, -0.002), boardPt(0.156, a1, -0.002)];
+      scene.poly3D(dQuad, ringC, 'rgba(255,255,255,0.2)', 0.6, -0.004);
+    }
+
+    const ob = [], ib = [];
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      ob.push(boardPt(0.018, a, -0.003));
+      ib.push(boardPt(0.0085, a, -0.004));
+    }
+    scene.poly3D(ob, tc.boardGreen, 'rgba(255,255,255,0.4)', 0.8, -0.006);
+    scene.poly3D(ib, tc.boardRed, 'rgba(255,255,255,0.5)', 0.8, -0.008);
+
+    if (highlightT20) {
+      scene.ring3D([bx - 0.008, by + 0.104, bz], [-1, 0, 0], 0.024, tc.accent, 2.2, 20, -0.01);
+    }
+  }
+
+  function drawDart3D(scene, tc, centerPos, dirVec, scale = 1, showBalance = false) {
+    const fwd = V.norm(dirVec);
+    const ref = Math.abs(fwd[1]) < 0.92 ? [0, 1, 0] : [0, 0, 1];
+    const right = V.norm(V.cross(fwd, ref));
+    const up = V.cross(right, fwd);
+    const pt = (f, u = 0, r = 0) => V.add(centerPos, V.add(V.mul(fwd, f * scale), V.add(V.mul(up, u * scale), V.mul(right, r * scale))));
+
+    // Polished steel point
+    scene.capsule3D(pt(0.068), pt(0.104), 0.0024 * scale, 0.0007 * scale, '#cfdbe8', '#ffffff', null, '#4c5968');
+    // Tapered nose cone & machined tungsten barrel
+    scene.capsule3D(pt(0.056), pt(0.069), 0.0062 * scale, 0.0028 * scale, '#96a5b8', '#f5f9fc', null, '#3a4552');
+    scene.capsule3D(pt(-0.014), pt(0.058), 0.0074 * scale, 0.0064 * scale, '#8e9eb0', '#f0f6fc', 'rgba(0,0,0,0.35)', '#384350');
+    // Micro-knurled grip grooves (extra crisp on macro grip close-up)
+    const grooves = showBalance ? [0.002, 0.010, 0.018, 0.034, 0.042, 0.050] : [0.018, 0.042];
+    for (const g of grooves) {
+      scene.ring3D(pt(g), fwd, 0.0075 * scale, g === 0.018 || g === 0.042 ? tc.accent : 'rgba(20,28,38,0.72)', (g === 0.018 || g === 0.042 ? 1.8 : 1.1) * Math.min(1.6, scale), 16, -0.002);
+    }
+    if (showBalance) {
+      scene.ring3D(pt(0.026), fwd, 0.0125 * scale, tc.cyan, 2.5, 22, -0.006);
+    }
+    // Shaft collar + frosted shaft
+    scene.capsule3D(pt(-0.072), pt(-0.013), 0.0038 * scale, 0.0056 * scale, '#222e3d', '#6d829c', null, '#0d131a');
+    scene.ring3D(pt(-0.014), fwd, 0.0062 * scale, '#dbe6f2', 1.4, 14, -0.002);
+
+    // 4-fin 3D crossed flights
+    const fin = (axis, color) => {
+      const f0 = pt(-0.064);
+      const f1 = V.add(pt(-0.080), V.mul(axis, 0.025 * scale));
+      const f2 = V.add(pt(-0.122), V.mul(axis, 0.024 * scale));
+      const f3 = pt(-0.128);
+      scene.poly3D([f0, f1, f2, f3], color, 'rgba(255,255,255,0.45)', 0.9, -0.002);
+    };
+    fin(up, tc.dartFlight);
+    fin(V.mul(up, -1), tc.dartFlight);
+    fin(right, tc.dartFlight2);
+    fin(V.mul(right, -1), tc.dartFlight2);
+  }
+
+  // --- Realistic Multi-Phalanx Articulated 3D Finger Helper ---
+  function drawFinger3D(scene, tc, joints, radii, nailNormal, tension = false) {
+    const skin = tension ? '#e6987c' : tc.skin;
+    const hi = tension ? '#fcd1c0' : tc.skinHi;
+    const deep = tension ? '#8a3e30' : tc.skinDeep;
+    const outline = 'rgba(84,46,28,0.24)';
+
+    for (let i = 0; i < joints.length - 1; i++) {
+      scene.capsule3D(joints[i], joints[i + 1], radii[i], radii[i + 1], skin, hi, outline, deep);
+      // Subtle sculpted knuckle dome & warm crease ring between phalanges
+      if (i > 0) {
+        scene.sphere3D(joints[i], radii[i] * 1.04, skin, hi, null, -0.001, deep);
+        const segDir = V.norm(V.sub(joints[i + 1], joints[i - 1]));
+        scene.ring3D(joints[i], segDir, radii[i] * 1.03, 'rgba(110,60,36,0.22)', 1.1, 14, -0.002);
+      }
+    }
+
+    // Rounded fingertip pad + realistic 3D fingernail strictly orthogonal to distal phalanx
+    const tip = joints.at(-1);
+    const prev = joints.at(-2);
+    const rTip = radii.at(-1);
+    const fDir = V.norm(V.sub(tip, prev));
+    const nRaw = V.norm(nailNormal);
+    const nProj = V.sub(nRaw, V.mul(fDir, V.dot(nRaw, fDir)));
+    const nUp = V.len(nProj) > 0.05 ? V.norm(nProj) : V.norm(V.cross(fDir, Math.abs(fDir[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const fSide = V.norm(V.cross(fDir, nUp));
+    const nailCenter = V.add(V.lerp(prev, tip, 0.72), V.mul(nUp, rTip * 0.95));
+    const nl = rTip * 0.86, nw = rTip * 0.68;
+    const nailQuad = [
+      V.add(nailCenter, V.add(V.mul(fDir, -nl * 0.62), V.mul(fSide, -nw * 0.92))),
+      V.add(nailCenter, V.add(V.mul(fDir, nl * 0.68), V.mul(fSide, -nw * 0.84))),
+      V.add(nailCenter, V.add(V.mul(fDir, nl * 0.95), V.mul(fSide, 0))),
+      V.add(nailCenter, V.add(V.mul(fDir, nl * 0.68), V.mul(fSide, nw * 0.84))),
+      V.add(nailCenter, V.add(V.mul(fDir, -nl * 0.62), V.mul(fSide, nw * 0.92)))
+    ];
+    scene.poly3D(nailQuad, tc.nail, 'rgba(135,84,66,0.42)', 0.85, -0.004);
+  }
+
+  // --- Module 1, 3 & 4 Realistic Anatomical 3D Human Thrower ---
+  function drawThrower3D(scene, tc, opts) {
+    const {
+      swayZ = 0, leanX = 0, elbowDrop = 0, elbowFlareZ = 0,
+      forearmAngle = 1.05, wristFlick = 0, fingersOpen = 0,
+      dartHeld = true
+    } = opts;
+
+    // Stance skeleton (body angled ~45° sideways so throwing shoulder & eye align with Z=0)
+    const ankleF = [0.00 + leanX * 0.08, 0.08, 0.01];
+    const ankleB = [-0.42, 0.08, -0.18];
+    const kneeF = [0.05 + leanX * 0.22, 0.51, 0.02 + swayZ * 0.3];
+    const kneeB = [-0.34 + leanX * 0.1, 0.49, -0.16 + swayZ * 0.25];
+    const hipF = [-0.02 + leanX * 0.4, 0.96, 0.05 + swayZ * 0.6];
+    const hipB = [-0.20 + leanX * 0.35, 0.95, -0.12 + swayZ * 0.6];
+    const pelvis = V.lerp(hipF, hipB, 0.5);
+    const waist = [pelvis[0] + 0.04 + leanX * 0.22, 1.12, pelvis[2] + swayZ * 0.18];
+    const chest = [0.04 + leanX * 0.78, 1.41, -0.03 + swayZ];
+    const neckBase = [0.06 + leanX * 0.88, 1.52, -0.02 + swayZ];
+    const neckTop = [0.09 + leanX * 0.96, 1.60, -0.01 + swayZ];
+    const head = [0.11 + leanX, 1.71, -0.01 + swayZ];
+
+    // Broad angled shoulders (right shoulder forward toward board, left shoulder back)
+    const shoulderR = [0.16 + leanX, 1.48, 0.05 + swayZ];
+    const shoulderL = [-0.08 + leanX * 0.7, 1.45, -0.18 + swayZ];
+    const sleeveEndR = V.lerp(shoulderR, [shoulderR[0] + 0.31, shoulderR[1] + 0.04 - elbowDrop, 0.01 + swayZ + elbowFlareZ], 0.46);
+    const elbowL = [-0.14 + leanX * 0.6, 1.16, -0.24 + swayZ];
+    const sleeveEndL = V.lerp(shoulderL, elbowL, 0.48);
+    const handL = [0.00 + leanX * 0.6, 1.07, -0.17 + swayZ];
+
+    // Pinned Right Elbow Hinge
+    const elbowR = [
+      shoulderR[0] + 0.31,
+      shoulderR[1] + 0.04 - elbowDrop,
+      0.01 + swayZ + elbowFlareZ
+    ];
+
+    const foreLen = 0.285;
+    const wristR = [
+      elbowR[0] + Math.cos(forearmAngle) * foreLen,
+      elbowR[1] + Math.sin(forearmAngle) * foreLen,
+      elbowR[2] + elbowFlareZ * 0.45
+    ];
+
+    // Local basis for realistic 5-finger throwing hand
+    const hPitch = forearmAngle - 0.34 - wristFlick * 0.88;
+    const hFwd = V.norm([Math.cos(hPitch), Math.sin(hPitch), -elbowFlareZ * 0.35]);
+    const hSide = [0, 0, 1];
+    const hUp = V.norm(V.cross(hSide, hFwd));
+    const palmEnd = V.add(wristR, V.mul(hFwd, 0.068));
+
+    const dartTilt = 0.21 - wristFlick * 0.42 - elbowDrop * 0.6;
+    const dartDir = V.norm([Math.cos(dartTilt), Math.sin(dartTilt), -elbowFlareZ * 0.6]);
+    const handPos = V.add(wristR, V.mul(hFwd, 0.065));
+
+    // --- 1. Realistic Athletic Sneakers (sole + upper + toe box) ---
+    const drawShoe = (ankle, toeDir, primary, hi) => {
+      const heel = [ankle[0] - toeDir[0] * 0.04, 0.032, ankle[2] - toeDir[2] * 0.04];
+      const toe = [ankle[0] + toeDir[0] * 0.165, 0.028, ankle[2] + toeDir[2] * 0.165];
+      // Crisp midsole
+      scene.capsule3D([heel[0], 0.014, heel[2]], [toe[0], 0.014, toe[2]], 0.036, 0.032, '#d8e0e8', '#ffffff', null, '#5a6675');
+      // Sculpted shoe upper + ankle collar
+      scene.capsule3D([heel[0], 0.042, heel[2]], [toe[0], 0.032, toe[2]], 0.038, 0.028, primary, hi, 'rgba(0,0,0,0.35)', '#0b1016');
+      scene.capsule3D(ankle, [heel[0], 0.045, heel[2]], 0.036, 0.038, primary, hi, null, '#0b1016');
+    };
+    drawShoe(ankleF, V.norm([0.65, 0, -0.76]), '#222d3d', '#546982');
+    drawShoe(ankleB, V.norm([0.35, 0, -0.94]), '#1a2330', '#44556b');
+
+    // --- 2. Anatomical Legs (calves, knees, tapered thighs) ---
+    scene.capsule3D(ankleF, kneeF, 0.036, 0.056, tc.pants, tc.pantsHi, 'rgba(0,0,0,0.28)', tc.pantsDeep);
+    scene.sphere3D(kneeF, 0.055, tc.pants, tc.pantsHi, null, 0, tc.pantsDeep);
+    scene.capsule3D(kneeF, hipF, 0.056, 0.074, tc.pants, tc.pantsHi, 'rgba(0,0,0,0.28)', tc.pantsDeep);
+    scene.capsule3D(ankleB, kneeB, 0.035, 0.054, tc.pants, tc.pantsHi, 'rgba(0,0,0,0.28)', tc.pantsDeep);
+    scene.sphere3D(kneeB, 0.053, tc.pants, tc.pantsHi, null, 0, tc.pantsDeep);
+    scene.capsule3D(kneeB, hipB, 0.054, 0.072, tc.pants, tc.pantsHi, 'rgba(0,0,0,0.28)', tc.pantsDeep);
+
+    // --- 3. Sculpted Pelvis, Belt & Athletic Lofted Torso ---
+    const shAxis = V.norm(V.sub(shoulderR, shoulderL)); // torso side-to-side axis
+    const torsoFwd = V.norm(V.cross([0, 1, 0], shAxis)); // chest facing axis
+    scene.loft3D([
+      { c: [pelvis[0], pelvis[1] - 0.04, pelvis[2]], u: shAxis, v: torsoFwd, rx: 0.135, ry: 0.092 },
+      { c: pelvis, u: shAxis, v: torsoFwd, rx: 0.132, ry: 0.095 },
+      { c: [pelvis[0], pelvis[1] + 0.05, pelvis[2]], u: shAxis, v: torsoFwd, rx: 0.122, ry: 0.088 }
+    ], tc.pants, 0.05, 10, true);
+    // Belt strap
+    scene.ring3D([pelvis[0], pelvis[1] + 0.045, pelvis[2]], [0, 1, 0], 0.118, '#12161c', 3.5, 18, -0.004);
+
+    // Athletic tapered darts polo torso (waist -> mid-ribcage -> broad chest -> trapezius)
+    scene.loft3D([
+      { c: [pelvis[0], pelvis[1] + 0.04, pelvis[2]], u: shAxis, v: torsoFwd, rx: 0.120, ry: 0.086 },
+      { c: waist, u: shAxis, v: torsoFwd, rx: 0.118, ry: 0.088 },
+      { c: V.lerp(waist, chest, 0.55), u: shAxis, v: torsoFwd, rx: 0.146, ry: 0.106 },
+      { c: chest, u: shAxis, v: torsoFwd, rx: 0.168, ry: 0.112 },
+      { c: neckBase, u: shAxis, v: torsoFwd, rx: 0.072, ry: 0.064 }
+    ], tc.shirt, 0.12, 12, true);
+    // Polo collar trim + shoulder deltoid caps
+    scene.ring3D(V.add(neckBase, [0, 0.015, 0]), [0, 1, 0], 0.066, tc.accent, 2.2, 16, -0.004);
+    scene.sphere3D(shoulderR, 0.062, tc.shirt, tc.shirtHi, null, 0, tc.shirtDeep);
+    scene.sphere3D(shoulderL, 0.058, tc.shirt, tc.shirtHi, null, 0, tc.shirtDeep);
+
+    // --- 4. Anatomical Neck, Sculpted Head, Hair, Nose, Ears & Focused Eyes ---
+    scene.capsule3D(neckBase, neckTop, 0.048, 0.042, tc.skin, tc.skinHi, 'rgba(84,46,28,0.2)', tc.skinDeep);
+    // Cranium + sculpted jawline/chin
+    scene.sphere3D([head[0] - 0.01, head[1] + 0.018, head[2]], 0.094, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    scene.capsule3D([head[0] + 0.015, head[1] + 0.01, head[2]], [head[0] + 0.025, head[1] - 0.068, head[2]], 0.076, 0.048, tc.skin, tc.skinHi, null, tc.skinDeep);
+    // Layered sculpted hair cap (crown + back of head + temples)
+    scene.sphere3D([head[0] - 0.028, head[1] + 0.044, head[2]], 0.092, tc.hair, tc.hairHi, null, -0.001, tc.hairDeep);
+    scene.capsule3D([head[0] - 0.065, head[1] + 0.04, head[2]], [head[0] - 0.055, head[1] - 0.032, head[2]], 0.074, 0.058, tc.hair, tc.hairHi, null, tc.hairDeep);
+    scene.capsule3D([head[0] - 0.01, head[1] + 0.088, head[2]], [head[0] + 0.045, head[1] + 0.082, head[2]], 0.066, 0.046, tc.hair, tc.hairHi, null, tc.hairDeep);
+    // Nose bridge + ears
+    scene.capsule3D([head[0] + 0.086, head[1] + 0.012, head[2]], [head[0] + 0.106, head[1] - 0.015, head[2]], 0.014, 0.012, tc.skin, tc.skinHi, null, tc.skinShade);
+    scene.sphere3D([head[0] - 0.005, head[1] - 0.004, head[2] + 0.084], 0.021, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    scene.sphere3D([head[0] - 0.005, head[1] - 0.004, head[2] - 0.084], 0.021, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    // Eyes locked on target (sclera + dark iris + subtle eyebrow)
+    const eyeR = [head[0] + 0.076, head[1] + 0.018, head[2] + 0.034];
+    const eyeL = [head[0] + 0.076, head[1] + 0.018, head[2] - 0.034];
+    scene.sphere3D(eyeR, 0.014, '#eef3f8', '#ffffff', null, -0.002, '#7d8a96');
+    scene.sphere3D([eyeR[0] + 0.011, eyeR[1], eyeR[2]], 0.0075, '#1a2029', '#3f4d5e', null, -0.004, '#080b10');
+    scene.sphere3D(eyeL, 0.014, '#eef3f8', '#ffffff', null, -0.002, '#7d8a96');
+    scene.sphere3D([eyeL[0] + 0.011, eyeL[1], eyeL[2]], 0.0075, '#1a2029', '#3f4d5e', null, -0.004, '#080b10');
+    scene.line3D([eyeR[0] + 0.005, eyeR[1] + 0.022, eyeR[2] - 0.014], [eyeR[0] + 0.005, eyeR[1] + 0.020, eyeR[2] + 0.016], tc.hair, 2.2, null, -0.004);
+    scene.line3D([eyeL[0] + 0.005, eyeL[1] + 0.022, eyeL[2] - 0.016], [eyeL[0] + 0.005, eyeL[1] + 0.020, eyeL[2] + 0.014], tc.hair, 2.2, null, -0.004);
+
+    // --- 5. Non-Throwing Left Arm holding 2 Spare Darts ---
+    scene.capsule3D(shoulderL, sleeveEndL, 0.052, 0.044, tc.shirt, tc.shirtHi, 'rgba(0,0,0,0.25)', tc.shirtDeep);
+    scene.capsule3D(sleeveEndL, elbowL, 0.039, 0.034, tc.skin, tc.skinHi, 'rgba(84,46,28,0.2)', tc.skinDeep);
+    scene.sphere3D(elbowL, 0.034, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    scene.capsule3D(elbowL, handL, 0.034, 0.024, tc.skin, tc.skinHi, 'rgba(84,46,28,0.2)', tc.skinDeep);
+    scene.sphere3D(handL, 0.028, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    // Two spare darts resting naturally in left hand!
+    drawDart3D(scene, tc, V.add(handL, [0.02, 0.015, 0.01]), [0.7, 0.55, 0.45], 1.15, false);
+    drawDart3D(scene, tc, V.add(handL, [0.03, 0.002, -0.01]), [0.75, 0.48, 0.45], 1.15, false);
+
+    // --- 6. Sculpted Throwing Right Arm (short sleeve -> bicep -> elbow -> tapered forearm) ---
+    scene.capsule3D(shoulderR, sleeveEndR, 0.054, 0.048, tc.shirt, tc.shirtHi, 'rgba(0,0,0,0.25)', tc.shirtDeep);
+    scene.ring3D(sleeveEndR, V.sub(elbowR, shoulderR), 0.048, tc.accent, 1.6, 14, -0.002);
+    scene.capsule3D(sleeveEndR, elbowR, 0.043, 0.038, tc.skin, tc.skinHi, 'rgba(84,46,28,0.22)', tc.skinDeep);
+    scene.sphere3D(elbowR, 0.038, tc.skin, tc.skinHi, null, 0, tc.skinDeep);
+    // Forearm muscle bulge near elbow tapering cleanly to wrist
+    const foreMid = V.lerp(elbowR, wristR, 0.34);
+    scene.capsule3D(elbowR, foreMid, 0.037, 0.039, tc.skin, tc.skinHi, 'rgba(84,46,28,0.22)', tc.skinDeep);
+    scene.capsule3D(foreMid, wristR, 0.039, 0.025, tc.skin, tc.skinHi, 'rgba(84,46,28,0.22)', tc.skinDeep);
+
+    // --- 7. Articulated 5-Finger Throwing Hand ---
+    scene.capsule3D(wristR, palmEnd, 0.025, 0.031, tc.skin, tc.skinHi, 'rgba(84,46,28,0.22)', tc.skinDeep);
+    const open = fingersOpen;
+    // 4 fingers (Index, Middle, Ring, Pinky) opening cleanly at release
+    const fSpecs = [
+      { z: 0.016, len: 0.072, curl: 0.65 - open * 0.55, r: 0.0095 },
+      { z: 0.005, len: 0.078, curl: 0.72 - open * 0.60, r: 0.0092 },
+      { z: -0.006, len: 0.070, curl: 0.92 - open * 0.52, r: 0.0085 },
+      { z: -0.017, len: 0.056, curl: 1.08 - open * 0.45, r: 0.0075 }
+    ];
+    for (const f of fSpecs) {
+      const mcp = V.add(palmEnd, V.mul(hSide, f.z));
+      const d1 = V.norm(V.add(V.mul(hFwd, Math.cos(f.curl * 0.4)), V.mul(hUp, -Math.sin(f.curl * 0.4))));
+      const d2 = V.norm(V.add(V.mul(hFwd, Math.cos(f.curl * 1.05)), V.mul(hUp, -Math.sin(f.curl * 1.05))));
+      const pip = V.add(mcp, V.mul(d1, f.len * 0.52));
+      const tip = V.add(pip, V.mul(d2, f.len * 0.48));
+      drawFinger3D(scene, tc, [mcp, pip, tip], [f.r, f.r * 0.86, f.r * 0.7], hUp, false);
+    }
+    // Opposable thumb cradling below the dart
+    const thBase = V.add(wristR, V.add(V.mul(hFwd, 0.025), V.add(V.mul(hUp, -0.018), V.mul(hSide, 0.020))));
+    const thMid = V.add(thBase, V.add(V.mul(hFwd, 0.032), V.mul(hUp, -0.012 - open * 0.022)));
+    const thTip = V.add(thMid, V.add(V.mul(hFwd, 0.028), V.mul(hUp, 0.008 - open * 0.026)));
+    drawFinger3D(scene, tc, [thBase, thMid, thTip], [0.0125, 0.0105, 0.009], hSide, false);
+
+    // Held dart
+    if (dartHeld) {
+      drawDart3D(scene, tc, V.add(handPos, [0.022, 0.016, 0]), dartDir, 1.45, false);
+    }
+
+    return { head, shoulderR, elbowR, wristR, handPos, dartDir, footF: ankleF, footB: ankleB };
+  }
+
+  // --- Module 2: Ultra-Realistic Macro 3D Hand & 5 Articulated Fingers ---
+  function renderGripScene(scene, tc, t) {
+    const mistake = state.mistake;
+    const pulse = Math.sin(t * Math.PI * 2);
+    const tiltDeg = mistake ? -12 + pulse * 3 : 12 + pulse * 1.5;
+    const tilt = tiltDeg * Math.PI / 180;
+    const dir = [Math.cos(tilt), Math.sin(tilt), 0];
+    const up = [-Math.sin(tilt), Math.cos(tilt), 0];
+    const side = [0, 0, 1];
+    const dPos = [0, 0.04, 0];
+
+    const S = 4.2;
+    const dPt = (f, u = 0, r = 0) => V.add(dPos, V.add(V.mul(dir, f * S), V.add(V.mul(up, u * S), V.mul(side, r * S))));
+
+    // Draw detailed macro 3D dart
+    drawDart3D(scene, tc, dPos, dir, S, state.guides);
+
+    // Subtle squeeze for Death Grip (firm flush pinch without clipping inside tungsten barrel)
+    const sq = mistake ? 0.0018 : 0;
+    const curlExtra = mistake ? 0.006 : 0;
+    const skin = mistake ? '#e69a7e' : tc.skin;
+    const skinHi = mistake ? '#fcd2c2' : tc.skinHi;
+    const skinDeep = mistake ? '#873e30' : tc.skinDeep;
+
+    // 1. Forearm Sleeve Cuff -> Sculpted Wrist -> True Orthonormal Lofted Metacarpal Palm
+    const cuffEnd = dPt(-0.088, -0.146, 0.064);
+    const forearmPos = dPt(-0.056, -0.114, 0.055);
+    const wristPos = dPt(-0.026, -0.074, 0.049);
+
+    // Anatomically arched knuckle line (MCP joints across palm ridge)
+    const idxMCP = dPt(0.005, 0.014, 0.050);
+    const midMCP = dPt(0.017, -0.005, 0.055);
+    const ringMCP = dPt(0.014, -0.028, 0.057);
+    const pkyMCP = dPt(0.004, -0.049, 0.056);
+
+    const knuckleCenter = V.lerp(idxMCP, pkyMCP, 0.5);
+    const palmAxis = V.norm(V.sub(knuckleCenter, wristPos));
+    const rawW = V.sub(idxMCP, pkyMCP);
+    const palmW = V.norm(V.sub(rawW, V.mul(palmAxis, V.dot(rawW, palmAxis))));
+    const palmThick = V.norm(V.cross(palmAxis, palmW));
+
+    // Sleeve cuff + tapered lower forearm + seamless wrist blend
+    scene.capsule3D(cuffEnd, forearmPos, 0.084, 0.075, tc.shirt, tc.shirtHi, 'rgba(0,0,0,0.22)', tc.shirtDeep);
+    scene.ring3D(forearmPos, V.sub(wristPos, cuffEnd), 0.074, tc.accent, 2.2, 20, -0.002);
+    scene.capsule3D(forearmPos, wristPos, 0.068, 0.060, skin, skinHi, 'rgba(84,46,28,0.18)', skinDeep);
+    scene.sphere3D(wristPos, 0.058, skin, skinHi, null, 0, skinDeep);
+
+    // 4-ring smooth lofted palm expanding naturally into the full knuckle span
+    const palmR1 = V.lerp(wristPos, knuckleCenter, 0.28);
+    const palmR2 = V.lerp(wristPos, knuckleCenter, 0.66);
+    scene.loft3D([
+      { c: wristPos, u: palmW, v: palmThick, rx: 0.062, ry: 0.048 },
+      { c: palmR1, u: palmW, v: palmThick, rx: 0.102, ry: 0.052 },
+      { c: palmR2, u: palmW, v: palmThick, rx: 0.132, ry: 0.046 },
+      { c: knuckleCenter, u: palmW, v: palmThick, rx: 0.138, ry: 0.036 }
+    ], skin, 0.26, 16, true);
+
+    // Integrated MCP knuckle ridge capsules + domes so fingers emerge organically
+    scene.capsule3D(pkyMCP, idxMCP, 0.025, 0.030, skin, skinHi, 'rgba(84,46,28,0.16)', skinDeep);
+    scene.sphere3D(idxMCP, 0.031, skin, skinHi, null, 0, skinDeep);
+    scene.sphere3D(midMCP, 0.031, skin, skinHi, null, 0, skinDeep);
+    scene.sphere3D(ringMCP, 0.028, skin, skinHi, null, 0, skinDeep);
+    scene.sphere3D(pkyMCP, 0.025, skin, skinHi, null, 0, skinDeep);
+
+    // Sculpted Thenar Eminence (thumb muscle mound), Hypothenar cushion & Thumb-Index web
+    const thumbCMC = dPt(-0.012, -0.048, 0.032);
+    const thumbMCP = dPt(0.002, -0.030 + sq * 0.4, 0.024);
+    scene.capsule3D(wristPos, thumbCMC, 0.050, 0.044, skin, skinHi, null, skinDeep);
+    scene.capsule3D(thumbCMC, thumbMCP, 0.042, 0.034, skin, skinHi, null, skinDeep);
+    // Fleshy thumb-index web (first dorsal interosseous muscle)
+    scene.capsule3D(thumbMCP, V.lerp(palmR2, idxMCP, 0.55), 0.030, 0.028, skin, skinHi, null, skinDeep);
+    // Hypothenar heel pad smoothly anchored along the lower pinky edge
+    scene.capsule3D(wristPos, V.lerp(wristPos, pkyMCP, 0.62), 0.048, 0.034, skin, skinHi, null, skinDeep);
+
+    // 2. Thumb (CMC -> MCP -> IP -> Distal pad resting flush right behind balance point!)
+    const thumbIP = dPt(0.013, -0.020 + sq * 0.7, 0.014);
+    const thumbTip = dPt(0.022, -0.0112 + sq, 0.0052);
+    drawFinger3D(scene, tc, [thumbCMC, thumbMCP, thumbIP, thumbTip], [0.036, 0.030, 0.025, 0.022], V.add(V.mul(side, 0.65), V.mul(up, -0.75)), mistake);
+
+    // 3. Index Finger (3 full anatomical phalanges arching gracefully over the balance point)
+    const idxPIP = dPt(0.016, 0.035 + curlExtra, 0.034);
+    const idxDIP = dPt(0.029, 0.026 + curlExtra * 0.5, 0.017);
+    const idxTip = dPt(0.033, 0.0108 - sq, 0.0038);
+    drawFinger3D(scene, tc, [idxMCP, idxPIP, idxDIP, idxTip], [0.028, 0.024, 0.020, 0.0175], V.add(V.mul(up, 0.82), V.mul(side, 0.58)), mistake);
+
+    // 4. Middle Finger (guides front-upper-side in 3/4-finger, or relaxed curl in 2-finger)
+    let midTip;
+    if (state.gripStyle >= 3) {
+      const midPIP = dPt(0.034, 0.022 + curlExtra * 0.7, 0.038);
+      const midDIP = dPt(0.047, 0.017 + curlExtra * 0.3, 0.020);
+      midTip = dPt(0.052, 0.0076 - sq, 0.0076);
+      drawFinger3D(scene, tc, [midMCP, midPIP, midDIP, midTip], [0.028, 0.024, 0.020, 0.0175], V.add(V.mul(up, 0.72), V.mul(side, 0.68)), mistake);
+    } else {
+      const midPIP = dPt(0.029, -0.019, 0.042);
+      const midDIP = dPt(0.024, -0.040, 0.027);
+      midTip = dPt(0.012, -0.049, 0.018);
+      drawFinger3D(scene, tc, [midMCP, midPIP, midDIP, midTip], [0.026, 0.022, 0.0185, 0.016], V.add(V.mul(dir, 0.75), V.mul(side, 0.65)), false);
+    }
+
+    // 5. Ring Finger (steadies front taper in 4-finger, or cascades clear below middle)
+    if (state.gripStyle >= 4) {
+      const ringPIP = dPt(0.041, -0.012, 0.039);
+      const ringDIP = dPt(0.056, -0.009, 0.020);
+      const ringTip = dPt(0.065, -0.0038 + sq * 0.5, 0.0062);
+      drawFinger3D(scene, tc, [ringMCP, ringPIP, ringDIP, ringTip], [0.025, 0.021, 0.018, 0.0155], V.add(V.mul(up, 0.45), V.mul(side, 0.88)), mistake);
+    } else {
+      const ringPIP = dPt(0.024, -0.043, 0.042);
+      const ringDIP = dPt(0.016, -0.061, 0.025);
+      const ringTip = dPt(0.003, -0.067, 0.016);
+      drawFinger3D(scene, tc, [ringMCP, ringPIP, ringDIP, ringTip], [0.024, 0.020, 0.017, 0.0145], V.add(V.mul(dir, 0.7), V.mul(side, 0.7)), false);
+    }
+
+    // 6. Pinky Finger (3 full phalanges softly cascaded below ring — clear of flight!)
+    const pkyPIP = dPt(0.013, -0.063, 0.043);
+    const pkyDIP = dPt(0.006, -0.076, 0.028);
+    const pkyTip = dPt(-0.006, -0.079, 0.019);
+    drawFinger3D(scene, tc, [pkyMCP, pkyPIP, pkyDIP, pkyTip], [0.021, 0.0175, 0.0145, 0.0125], V.add(V.mul(dir, 0.65), V.mul(side, 0.75)), false);
+
+    // Guides: horizon line, upward tilt arc, balance point & pressure indicator
+    if (state.guides) {
+      scene.line3D(dPt(-0.09, 0, 0), [dPos[0] + 0.56, dPos[1], 0], 'rgba(255,255,255,0.22)', 1.2, [5, 5]);
+      scene.line3D(dPt(0.104), dPt(0.168), mistake ? tc.danger : tc.accent, 2.2, [4, 4]);
+      const contactColor = mistake ? tc.danger : tc.accent;
+      scene.sphere3D(thumbTip, 0.016, contactColor, '#ffffff', mistake ? 'rgba(255,95,109,0.58)' : `rgba(${tc.accentRgb},0.48)`, -0.025);
+      scene.sphere3D(idxTip, 0.015, contactColor, '#ffffff', mistake ? 'rgba(255,95,109,0.58)' : `rgba(${tc.accentRgb},0.48)`, -0.025);
+      if (state.gripStyle >= 3) {
+        scene.sphere3D(midTip, 0.014, contactColor, '#ffffff', mistake ? 'rgba(255,95,109,0.48)' : `rgba(${tc.accentRgb},0.38)`, -0.025);
+      }
+
+      scene.label3D(dPt(0.026, 0.064), 'BALANCE POINT', tc.cyan, -10);
+      scene.label3D(dPt(0.138, 0.02), mistake ? `${Math.round(tiltDeg)}° NOSE DOWN!` : `+${Math.round(tiltDeg)}° TIP UP`, mistake ? tc.danger : tc.accent, -14);
+      scene.label3D(thumbTip, mistake ? 'DEATH GRIP (TOO TIGHT)' : 'LIGHT THUMB SUPPORT', mistake ? tc.danger : tc.accent, 28);
+    }
+  }
+
+  // --- Main Render Loop for All 4 Modules ---
+  function renderFrame() {
+    ctx.save();
+    ctx.scale(DPR, DPR);
+    // Studio background gradient
+    const tc = themeColors();
+    const bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+    bg.addColorStop(0, tc.bgTop);
+    bg.addColorStop(1, tc.bgBot);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Smooth camera interpolation
+    const damp = state.dragging ? 1 : 0.14;
+    state.cam.yaw += (state.targetCam.yaw - state.cam.yaw) * damp;
+    state.cam.pitch += (state.targetCam.pitch - state.cam.pitch) * damp;
+    state.cam.dist += (state.targetCam.dist - state.cam.dist) * damp;
+    state.cam.target = V.lerp(state.cam.target, state.targetCam.target, damp);
+
+    const cam = buildCamera();
+    const scene = createScene(cam);
+    const boardX = 2.37, bullY = 1.73, t20Y = bullY + 0.104;
+    const t = state.t;
+
+    if (state.module === 'grip') {
+      // Subtle floating studio grid beneath macro dart
+      for (let x = -0.6; x <= 0.61; x += 0.2) scene.line3D([x, -0.42, -0.6], [x, -0.42, 0.6], tc.grid, 1, null, 2);
+      for (let z = -0.6; z <= 0.61; z += 0.2) scene.line3D([-0.6, -0.42, z], [0.6, -0.42, z], tc.grid, 1, null, 2);
+      renderGripScene(scene, tc, t);
+    } else {
+      drawStudioFloor(scene, tc, boardX);
+      drawDartboard3D(scene, tc, boardX, bullY, 0, true);
+
+      if (state.module === 'stance') {
+        const wave = Math.sin(t * Math.PI * 2);
+        const swayZ = state.mistake ? wave * 0.12 : 0;
+        const leanX = state.mistake ? 0.16 + Math.abs(wave) * 0.08 : 0;
+        const rig = drawThrower3D(scene, tc, { swayZ, leanX, forearmAngle: 1.24, dartHeld: true });
+
+        if (state.guides) {
+          // Vertical alignment plane (Z = 0)
+          const planeColor = state.mistake ? 'rgba(255,95,109,0.12)' : `rgba(${tc.accentRgb},0.09)`;
+          const planeEdge = state.mistake ? 'rgba(255,95,109,0.55)' : `rgba(${tc.accentRgb},0.45)`;
+          scene.poly3D([[0, 0.01, 0], [boardX, 0.01, 0], [boardX, 2.05, 0], [0, 2.05, 0]], planeColor, planeEdge, 1.2, 0.3);
+          // Weight indicators at feet
+          scene.ring3D([rig.footF[0], 0.01, rig.footF[2]], [0, 1, 0], 0.14, tc.accent, 2.4);
+          scene.ring3D([rig.footB[0], 0.01, rig.footB[2]], [0, 1, 0], 0.09, 'rgba(255,255,255,0.35)', 1.5);
+          scene.label3D([0.04, 0.05, 0.12], '2.37 m OCHE · 70% WEIGHT', tc.accent, 18);
+          scene.label3D(rig.elbowR, state.mistake ? 'TORSO SWAYING OFF-PLANE!' : 'LOCKED VERTICAL PLANE', state.mistake ? tc.danger : tc.cyan, -22);
+          scene.label3D([boardX, t20Y + 0.18, 0], 'BULL 1.73 m · T20 TARGET', tc.accent, -10);
+        }
+      } else if (state.module === 'aim') {
+        // Smooth Aim -> Drawback -> Return cycle
+        const pull = Math.sin(t * Math.PI); // 0 -> 1 -> 0
+        const forearmAngle = 1.22 + pull * 0.72;
+        const elbowFlareZ = state.mistake ? pull * 0.16 : 0;
+        const rig = drawThrower3D(scene, tc, { forearmAngle, elbowFlareZ, dartHeld: true });
+
+        if (state.guides) {
+          // True sightline laser from eye to T20
+          const eyePos = [rig.head[0] + 0.09, rig.head[1] + 0.02, 0.01];
+          scene.line3D(eyePos, [boardX, t20Y, 0], `rgba(${tc.accentRgb},0.85)`, 2.2, [7, 5], -0.05);
+          // Projected off-target ray when elbow flares
+          if (state.mistake && pull > 0.08) {
+            const missZ = -elbowFlareZ * 1.9;
+            scene.line3D(rig.handPos, [boardX, t20Y, missZ], tc.danger, 2.4, [4, 4], -0.08);
+            scene.sphere3D([boardX - 0.01, t20Y, missZ], 0.018, tc.danger, '#fff', 'rgba(255,95,109,0.5)');
+            scene.label3D([boardX, t20Y, missZ], 'MISSES INTO 5 / 1!', tc.danger, 28);
+          }
+          // Vertical drawback rail
+          scene.poly3D([[0.12, 1.38, 0], [0.95, 1.38, 0], [0.95, 1.96, 0], [0.12, 1.96, 0]], `rgba(${tc.accentRgb},0.07)`, `rgba(${tc.accentRgb},0.35)`, 1, 0.1);
+          scene.sphere3D(rig.elbowR, 0.032, state.mistake ? tc.danger : tc.cyan, '#fff', state.mistake ? 'rgba(255,95,109,0.55)' : 'rgba(99,242,230,0.45)', -0.05);
+          scene.label3D(rig.elbowR, state.mistake ? 'ELBOW DRIFTING!' : 'PINNED ELBOW HINGE', state.mistake ? tc.danger : tc.cyan, 24);
+          scene.label3D([boardX, t20Y, 0], 'T20 SIGHTLINE LOCK', tc.accent, -28);
+        }
+      } else if (state.module === 'throw') {
+        // 4-Phase Throw Kinematics (t in 0..1)
+        const mistake = state.mistake;
+        const releaseT = mistake ? 0.64 : 0.58;
+        let forearmAngle = 1.22;
+        let elbowDrop = 0;
+        let wristFlick = 0;
+        let fingersOpen = 0;
+
+        if (t < 0.24) {
+          // Phase 1: Aim (steady poise)
+          forearmAngle = 1.22 + Math.sin((t / 0.24) * Math.PI) * 0.04;
+        } else if (t < 0.48) {
+          // Phase 2: Controlled Drawback
+          const u = smoothstep(0.24, 0.48, t);
+          forearmAngle = 1.22 + u * 0.88; // pulls back to ~2.10 rad
+        } else if (t < 0.72) {
+          // Phase 3: Accelerate & Release -> Follow-through extension
+          const u = smoothstep(0.48, 0.72, t);
+          forearmAngle = mistake
+            ? 2.10 - u * 1.48 // stops short!
+            : 2.10 - u * 1.96; // extends cleanly toward target (0.14 rad)
+          elbowDrop = mistake ? smoothstep(0.48, 0.64, t) * 0.14 : 0;
+          wristFlick = smoothstep(0.54, 0.70, t) * (mistake ? 0.35 : 1.0);
+          fingersOpen = smoothstep(releaseT - 0.03, releaseT + 0.05, t);
+        } else {
+          // Phase 4: Hold full Follow-Through (or snatch back early on mistake!)
+          const u = smoothstep(0.72, 0.86, t);
+          forearmAngle = mistake ? 0.62 + u * 0.65 : 0.14;
+          elbowDrop = mistake ? 0.14 * (1 - u * 0.4) : 0;
+          wristFlick = mistake ? 0.35 * (1 - u) : 1.0;
+          fingersOpen = 1;
+        }
+
+        const dartHeld = t < releaseT;
+        const rig = drawThrower3D(scene, tc, { forearmAngle, elbowDrop, wristFlick, fingersOpen, dartHeld });
+
+        // Compute deterministic parabolic flight from release point to board
+        const relAng = mistake ? 1.15 : 0.92;
+        const relElbow = [0.47, 1.54 - (mistake ? 0.13 : 0), 0.01];
+        const relStart = [
+          relElbow[0] + Math.cos(relAng) * 0.29 + 0.06,
+          relElbow[1] + Math.sin(relAng) * 0.29 + 0.02,
+          0
+        ];
+        const targetPos = mistake ? [boardX - 0.015, bullY - 0.115, 0.045] : [boardX - 0.015, t20Y, 0];
+        const arcLift = mistake ? 0.07 : 0.175;
+        const flightPos = u => [
+          relStart[0] + (targetPos[0] - relStart[0]) * u,
+          relStart[1] + (targetPos[1] - relStart[1]) * u + 4 * arcLift * u * (1 - u),
+          relStart[2] + (targetPos[2] - relStart[2]) * u
+        ];
+
+        // Trajectory arc & biomechanics guides
+        if (state.guides) {
+          const arcColor = mistake ? 'rgba(255,95,109,0.72)' : `rgba(${tc.accentRgb},0.72)`;
+          let prev = flightPos(0);
+          for (let i = 1; i <= 20; i++) {
+            const cur = flightPos(i / 20);
+            scene.line3D(prev, cur, arcColor, 2.2, [5, 5], -0.02);
+            prev = cur;
+          }
+          // Glowing Release Window sphere
+          scene.ring3D(relStart, [0, 0, 1], 0.085, mistake ? tc.danger : tc.cyan, 2, 20, -0.04);
+          // Locked elbow anchor
+          scene.sphere3D(rig.elbowR, 0.034, mistake ? tc.danger : tc.cyan, '#fff', mistake ? 'rgba(255,95,109,0.55)' : 'rgba(99,242,230,0.48)', -0.05);
+          scene.label3D(rig.elbowR, mistake ? 'ELBOW DROPPED!' : 'LOCKED ELBOW', mistake ? tc.danger : tc.cyan, 24);
+          scene.label3D(relStart, mistake ? 'LATE RELEASE' : 'RELEASE WINDOW', mistake ? tc.danger : tc.accent, -24);
+        }
+
+        // Flying or stuck 3D dart after release!
+        if (!dartHeld) {
+          const flightEnd = 0.84;
+          const u = clamp((t - releaseT) / (flightEnd - releaseT), 0, 1);
+          const pos = flightPos(u);
+          const posNext = flightPos(Math.min(1, u + 0.02));
+          const posPrev = flightPos(Math.max(0, u - 0.02));
+          const tanDir = u < 1 ? V.norm(V.sub(posNext, posPrev)) : V.norm([1, mistake ? -0.26 : 0.14, 0]);
+          // Subtle upward sticking angle on good throw!
+          const dartVec = u >= 1 ? V.norm([1, mistake ? -0.22 : 0.12, 0]) : tanDir;
+          const stuckCenter = u >= 1 ? V.sub(targetPos, V.mul(dartVec, 0.145)) : pos;
+          drawDart3D(scene, tc, stuckCenter, dartVec, 1.45, false);
+
+          // Impact hit ripple when dart lands
+          if (u >= 0.98) {
+            const impactAge = clamp((t - flightEnd) / 0.16, 0, 1);
+            const rippleR = 0.02 + impactAge * 0.075;
+            scene.ring3D(targetPos, [-1, 0, 0], rippleR, mistake ? tc.danger : tc.accent, 2.5 * (1 - impactAge * 0.7), 22, -0.02);
+            if (state.guides) {
+              scene.label3D(targetPos, mistake ? 'DROPS LOW (3 / 19)' : 'BULLSEYE PRECISION · T20!', mistake ? tc.danger : tc.accent, -22);
+            }
+          }
+        }
+      }
+    }
+
+    scene.render();
+    ctx.restore();
+  }
+
+  // --- UI Sync ---
+  function updatePhaseHUD() {
+    const mod = MODULES[state.module];
+    const phase = mod.phases.find(p => state.t <= p.max) || mod.phases.at(-1);
+    const phaseBox = document.getElementById('phase-live-box');
+    const modeBadge = document.getElementById('hud-mode-badge');
+    const phaseBadge = document.getElementById('hud-phase-badge');
+
+    modeBadge.textContent = state.mistake ? mod.mistakeBadge : mod.goodBadge;
+    modeBadge.className = 'hud-badge ' + (state.mistake ? 'warn' : 'good');
+    phaseBadge.textContent = phase.title;
+
+    if (state.mistake) {
+      phaseBox.classList.add('mistake');
+      document.getElementById('phase-live-label').textContent = mod.mistakeInfo.label;
+      document.getElementById('phase-live-title').textContent = mod.mistakeInfo.title;
+      document.getElementById('phase-live-desc').textContent = mod.mistakeInfo.desc;
+    } else {
+      phaseBox.classList.remove('mistake');
+      document.getElementById('phase-live-label').textContent = phase.label;
+      document.getElementById('phase-live-title').textContent = phase.title;
+      document.getElementById('phase-live-desc').textContent = phase.desc;
+    }
+
+    // Highlight active phase pill on Throw module
+    const pills = document.querySelectorAll('#phase-track .phase-pill');
+    const idx = state.t < 0.24 ? 0 : state.t < 0.48 ? 1 : state.t < 0.65 ? 2 : 3;
+    pills.forEach((btn, i) => btn.classList.toggle('current', state.module === 'throw' && i === idx));
+
+    document.getElementById('scrubber').value = Math.round(state.t * 1000);
+    document.getElementById('scrubber-pct').textContent = Math.round(state.t * 100) + '%';
+  }
+
+  function setCameraPreset(preset) {
+    state.camPreset = preset;
+    document.querySelectorAll('[data-cam]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === preset)));
+    const base = MODULES[state.module].cam;
+    if (preset === 'default') {
+      state.targetCam = { yaw: base.yaw, pitch: base.pitch, dist: base.dist, target: [...base.target] };
+    } else if (preset === 'side') {
+      state.targetCam = state.module === 'grip'
+        ? { yaw: Math.PI * 0.5, pitch: 0.08, dist: 1.35, target: [0.02, 0.04, 0] }
+        : { yaw: Math.PI * 0.5, pitch: 0.1, dist: 3.3, target: [1.05, 1.55, 0] };
+    } else if (preset === 'rear') {
+      state.targetCam = state.module === 'grip'
+        ? { yaw: 2.65, pitch: 0.22, dist: 1.35, target: [0.02, 0.04, 0] }
+        : { yaw: 2.86, pitch: 0.12, dist: 2.05, target: [1.25, 1.72, 0] };
+    } else if (preset === 'top') {
+      state.targetCam = state.module === 'grip'
+        ? { yaw: 0.5, pitch: 1.15, dist: 1.4, target: [0.02, 0.04, 0] }
+        : { yaw: Math.PI * 0.5, pitch: 1.12, dist: 3.9, target: [1.05, 1.2, 0] };
+    }
+  }
+
+  function selectModule(id, opts = {}) {
+    if (!MODULES[id]) return;
+    state.module = id;
+    if (typeof opts.mistake === 'boolean') state.mistake = opts.mistake;
+    const mod = MODULES[id];
+    document.querySelectorAll('.module-tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.module === id)));
+    document.getElementById('coach-kicker').textContent = mod.kicker;
+    document.getElementById('coach-title').textContent = mod.title;
+    document.getElementById('coach-lead').textContent = mod.lead;
+    document.getElementById('coach-checklist').innerHTML = mod.checklist.map((item, i) => `<li><span class="check-dot">${i + 1}</span><span>${item}</span></li>`).join('');
+    document.getElementById('grip-switcher').hidden = id !== 'grip';
+    document.getElementById('phase-track').hidden = id !== 'throw';
+    syncToggles();
+    setCameraPreset('default');
+    state.t = id === 'throw' && !state.playing ? 0.58 : 0;
+    updatePhaseHUD();
+  }
+
+  function syncToggles() {
+    const mBtn = document.getElementById('mistake-btn');
+    mBtn.setAttribute('aria-pressed', String(state.mistake));
+    mBtn.classList.toggle('mistake-on', state.mistake);
+    mBtn.textContent = state.mistake ? 'Showing common mistake — switch to Pro Form' : 'Compare common mistake';
+
+    const gBtn = document.getElementById('guides-btn');
+    gBtn.setAttribute('aria-pressed', String(state.guides));
+    gBtn.classList.toggle('active-toggle', state.guides);
+    gBtn.textContent = `3D biomechanics guides: ${state.guides ? 'ON' : 'OFF'}`;
+
+    const pBtn = document.getElementById('play-btn');
+    pBtn.setAttribute('aria-pressed', String(state.playing));
+    document.getElementById('play-icon').textContent = state.playing ? '❚❚' : '▶';
+    document.getElementById('play-label').textContent = state.playing ? 'Pause' : 'Play';
+  }
+
+  // --- Troubleshooter ---
+  function renderTroubleshooter() {
+    document.getElementById('miss-list').innerHTML = MISS_DIAGNOSES.map(m =>
+      `<button type="button" class="miss-btn" data-miss="${m.id}" aria-pressed="${m.id === state.missId}"><span>${m.label}</span><span>${m.tag}</span></button>`
+    ).join('');
+    const d = MISS_DIAGNOSES.find(m => m.id === state.missId) || MISS_DIAGNOSES[0];
+    document.getElementById('diagnosis-card').innerHTML = `
+      <div><span class="eyebrow">Diagnosis · ${d.tag}</span><h3>${d.title}</h3></div>
+      <div class="diag-cols">
+        <div class="diag-box cause"><small>Why it happens</small><p>${d.cause}</p></div>
+        <div class="diag-box fix"><small>How to fix it</small><p>${d.fix}</p></div>
+      </div>
+      <div class="diag-actions">
+        <button type="button" class="btn primary" data-demo-module="${d.module}" data-demo-mistake="${d.mistake}">See this in the 3D studio ↑</button>
+        <button type="button" class="btn" data-demo-module="${d.module}" data-demo-mistake="false">Watch correct form ↑</button>
+      </div>`;
+  }
+
+  // --- Event Listeners ---
+  document.querySelectorAll('.module-tab').forEach(btn => btn.addEventListener('click', () => selectModule(btn.dataset.module)));
+  document.querySelectorAll('[data-watch]').forEach(btn => btn.addEventListener('click', () => {
+    selectModule(btn.dataset.watch, { mistake: false });
+    document.getElementById('studio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  }));
+  document.getElementById('play-btn').addEventListener('click', () => { state.playing = !state.playing; syncToggles(); });
+  document.getElementById('scrubber').addEventListener('input', e => {
+    state.playing = false;
+    state.t = Number(e.target.value) / 1000;
+    syncToggles();
+    updatePhaseHUD();
+  });
+  document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => {
+    state.t = Number(btn.dataset.jump);
+    state.playing = false;
+    syncToggles();
+    updatePhaseHUD();
+  }));
+  document.querySelectorAll('[data-speed]').forEach(btn => btn.addEventListener('click', () => {
+    state.speed = Number(btn.dataset.speed);
+    document.querySelectorAll('[data-speed]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+  document.querySelectorAll('[data-cam]').forEach(btn => btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam)));
+  document.querySelectorAll('[data-grip]').forEach(btn => btn.addEventListener('click', () => {
+    state.gripStyle = Number(btn.dataset.grip);
+    document.querySelectorAll('[data-grip]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+  }));
+  document.getElementById('mistake-btn').addEventListener('click', () => { state.mistake = !state.mistake; syncToggles(); updatePhaseHUD(); });
+  document.getElementById('guides-btn').addEventListener('click', () => { state.guides = !state.guides; syncToggles(); });
+  document.getElementById('zoom-in').addEventListener('click', () => { state.targetCam.dist = clamp(state.targetCam.dist * 0.84, 0.85, 5.4); });
+  document.getElementById('zoom-out').addEventListener('click', () => { state.targetCam.dist = clamp(state.targetCam.dist * 1.18, 0.85, 5.4); });
+  document.getElementById('cam-reset').addEventListener('click', () => setCameraPreset('default'));
+
+  document.getElementById('miss-list').addEventListener('click', e => {
+    const b = e.target.closest('[data-miss]');
+    if (!b) return;
+    state.missId = b.dataset.miss;
+    renderTroubleshooter();
+  });
+  document.getElementById('diagnosis-card').addEventListener('click', e => {
+    const b = e.target.closest('[data-demo-module]');
+    if (!b) return;
+    selectModule(b.dataset.demoModule, { mistake: b.dataset.demoMistake === 'true' });
+    state.playing = !reducedMotion;
+    syncToggles();
+    document.getElementById('studio').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+
+  // 3D Orbit pointer drag + wheel zoom
+  const wrap = document.getElementById('canvas-wrap');
+  wrap.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    e.preventDefault();
+    state.dragging = true;
+    state.lastPointer = { x: e.clientX, y: e.clientY };
+    wrap.setPointerCapture(e.pointerId);
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastPointer.x;
+    const dy = e.clientY - state.lastPointer.y;
+    state.lastPointer = { x: e.clientX, y: e.clientY };
+    state.targetCam.yaw += dx * 0.0085;
+    state.targetCam.pitch = clamp(state.targetCam.pitch + dy * 0.0065, -0.35, 1.32);
+    state.cam.yaw = state.targetCam.yaw;
+    state.cam.pitch = state.targetCam.pitch;
+  });
+  const endDrag = () => { state.dragging = false; };
+  wrap.addEventListener('pointerup', endDrag);
+  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('wheel', e => {
+    e.preventDefault();
+    state.targetCam.dist = clamp(state.targetCam.dist * (1 + Math.sign(e.deltaY) * 0.1), 0.85, 5.4);
+  }, { passive: false });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,select,textarea')) return;
+    if (e.key === ' ' && e.target === document.body) { e.preventDefault(); state.playing = !state.playing; syncToggles(); }
+    else if (e.key === 'ArrowRight') { state.playing = false; state.t = (state.t + 0.04) % 1; syncToggles(); updatePhaseHUD(); }
+    else if (e.key === 'ArrowLeft') { state.playing = false; state.t = (state.t + 0.96) % 1; syncToggles(); updatePhaseHUD(); }
+  });
+
+  // --- Animation Loop ---
+  selectModule('throw');
+  renderTroubleshooter();
+
+  let lastTime = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    if (state.playing) {
+      const cycleSeconds = state.module === 'throw' ? 3.2 : 4.2;
+      state.t = (state.t + (dt * state.speed) / cycleSeconds) % 1;
+      updatePhaseHUD();
+    }
+    renderFrame();
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
