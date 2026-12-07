@@ -336,19 +336,21 @@
       border-radius:12px;
       padding:4px;
     }
-    .nav button{
+    .nav button,.nav a{
       position:relative;border:0;background:transparent;
       padding:8px 14px;border-radius:8px;
       font-size:13px;font-weight:600;color:var(--muted);
       display:flex;align-items:center;gap:7px;white-space:nowrap;
+      text-decoration:none;
     }
-    .nav button:hover{color:var(--ink);background:rgba(255,255,255,.045)}
+    .nav button:hover,.nav a:hover{color:var(--ink);background:rgba(255,255,255,.045)}
+    .nav a:hover{color:var(--accent)}
     .nav button.active{
       color:var(--accent);
       background:var(--nav-active-bg);
       box-shadow:inset 0 0 0 1px var(--nav-active-ring);
     }
-    .nav svg{width:15px;height:15px}
+    .nav svg{width:15px;height:15px;flex-shrink:0}
 
     .header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
     .save-state{
@@ -1302,7 +1304,7 @@
     @media(min-width:681px) and (max-width:940px){
       .app-header{padding:var(--header-pad-top) 16px 0;gap:10px}
       .brand-sub{max-width:105px}
-      .nav button{padding:7px 9px;font-size:12px;gap:5px}
+      .nav button,.nav a{padding:7px 8px;font-size:11.5px;gap:4px}
       .header-actions .btn{padding-left:9px;padding-right:9px;gap:5px;white-space:nowrap;font-size:12px}
       .header-actions .sound-toggle{min-width:74px}
     }
@@ -1322,7 +1324,8 @@
         padding:6px 10px;gap:4px;border:0;border-bottom:1px solid var(--line);border-radius:0;
         background:var(--nav-mobile-bg);justify-content:stretch;
       }
-      .nav button{flex:1;justify-content:center;font-size:12px;padding:7px 5px;gap:5px}
+      .nav button,.nav a{flex:1;justify-content:center;font-size:11.5px;padding:7px 4px;gap:4px;min-width:0}
+      .nav-room{display:none}
       .header-actions{gap:8px}
       .header-actions .btn{font-size:12px;padding:7px 10px;min-height:36px}
       .header-actions .sound-toggle{min-width:36px;width:36px;padding:7px}
@@ -1455,9 +1458,9 @@
       .header-actions{gap:6px;flex-shrink:0}
       .header-actions .btn{font-size:11px;padding:6px 8px;min-height:34px;gap:5px}
       .header-actions .sound-toggle{min-width:34px;width:34px;padding:6px}
-      .nav{padding:5px 6px;gap:3px}
-      .nav button{font-size:11px;padding:6px 3px;gap:4px}
-      .nav svg{width:13px;height:13px}
+      .nav{padding:5px 4px;gap:2px}
+      .nav button,.nav a{font-size:10px;padding:6px 2px;gap:3px}
+      .nav svg{width:12px;height:12px}
       .page-top-right .match-status{display:none}
       .avatar-preview-row{gap:14px;padding:12px}
       .avatar-preview{width:96px;height:96px;border-radius:20px}
@@ -1511,10 +1514,11 @@
       <div><div class="wordmark">OCHE<span style="color:var(--orange)">.</span></div><div id="brand-sub" class="brand-sub">HOLIDAY DARTS / 301</div></div>
     </button>
     <nav class="nav" aria-label="Main navigation">
-      <button data-action="tab" data-tab="match" class="active" aria-current="page"><span data-icon="board"></span>Match room</button>
+      <button data-action="tab" data-tab="match" class="active" aria-current="page"><span data-icon="board"></span>Match<span class="nav-room"> room</span></button>
       <button data-action="tab" data-tab="players"><span data-icon="players"></span>Players</button>
       <button data-action="tab" data-tab="history"><span data-icon="history"></span>History</button>
       <button data-action="tab" data-tab="themes"><span data-icon="palette"></span>Themes</button>
+      <a href="tutorial.html" aria-label="3D Throwing Tutorial"><span data-icon="dart"></span>Tutorial</a>
     </nav>
     <div class="header-actions"><button class="btn sound-toggle" data-action="sound" aria-pressed="false" aria-label="Turn arcade sound on">♪ Sound off</button><span id="save-state" class="save-state" role="status"><span class="dot"></span>Saved on this device</span><button class="btn dark" data-action="new-match"><span data-icon="plus"></span>New match</button></div>
   </header>
