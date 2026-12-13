@@ -1,6 +1,10 @@
 # OCHE — 301 arcade darts
 
-Open **index.html** directly in a modern browser. The entire app is in one file: HTML, CSS, JavaScript, interactive SVG dartboard, animations, and synthesized sound. No installation, server, build, or internet connection is required. Open **[tutorial.html](tutorial.html)** (also linked from the footer and **How to play**) for the standalone interactive 3D throwing coach covering stance, grip, aim, and release mechanics.
+Open **index.html** directly in a modern browser. The scorekeeper is in one file: HTML, CSS, JavaScript, interactive SVG dartboard, animations, and synthesized sound. No installation, server, build, or internet connection is required. Open **[tutorial.html](tutorial.html)** (also linked from the footer and **How to play**) for the standalone interactive 3D throwing coach covering stance, grip, aim, and release mechanics.
+
+Use the tutorial’s **Steel tip** and **Soft tip** controls to compare a 2.37 m bristle setup with a 2.44 m DARTSLIVE setup. The flight and impact angles are illustrative.
+
+Keep the `studio/` folder beside `tutorial.html` when copying the tutorial. Its interactive scene uses WebGL and a local copy of Three.js r160 (MIT, see `studio/three.LICENSE`). The head and right hand are adapted from the [MakeHuman base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj) and [rig weights](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/rigs/default_weights.mhw) (both CC0). The remaining geometry, board texture, and animation are generated in `studio/scene.js`. The coaching notes and drills remain available without WebGL.
 
 ## Playing
 
