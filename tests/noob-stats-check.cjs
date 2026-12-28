@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
 const derive = html.slice(html.indexOf('  function derive(match)'), html.indexOf('  function validData'));
-const stats = html.slice(html.indexOf('  function playerStats(id)'), html.indexOf('  function renderPlayers'));
+const stats = html.slice(html.indexOf('  function playerStats('), html.indexOf('  function renderPlayers'));
 const context = vm.createContext({ data: { matches: [] } });
 vm.runInContext(`${derive}\nconst liveGame=derive;\n${stats}`, context);
 const visit = total => ({ total, darts: 3, double: false, bust: false });

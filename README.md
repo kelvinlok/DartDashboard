@@ -26,6 +26,13 @@ For multi-leg matches, play completes the remaining places before starting the n
 
 Player profiles include **Noob**: the number of completed games finished in last place, using the final leg’s standings. Two-player losses count; solo, unfinished, and older multiplayer games without recorded final placements do not. Undoing a finish or deleting a game updates the count automatically.
 
+## Player charts
+
+Open **Players** to see each player’s running stats. The x-axis counts their completed games in start order. A multi-leg match counts as one game. Hover or tap a chart, or focus it and use the arrow keys, to see all three values after a particular game.
+
+- **Win rate** and **Noob rate** show wins and last-place finishes as percentages of all games completed so far.
+- **Average points per visit** divides total points by total non-bust visits across those games. A short checkout counts as one visit, as does a visit with zero points. A dash means the player has no eligible visits yet.
+
 ## Player avatars
 
 Every player receives a distinct illustrated avatar automatically, including players from older saves. In **Players**, choose the edit button to customize skin tone, background, face shape, expression, hair style and color, accessories, clothing, and clothing color. The preview updates immediately; **Shuffle avatar** generates another combination. Choose **Save changes** to keep it, or close the dialog to discard edits. New players can customize their avatar while being added.
@@ -108,9 +115,11 @@ The lineup, Noob stat, and roast regression checks can be run with Node.js, Pyth
 
 ```powershell
 node tests/noob-stats-check.cjs
+node tests/player-trends-check.cjs
 node tests/achievements-check.cjs
 node tests/achievement-levels-check.cjs
 playwright-cli -s=oche-regression open http://127.0.0.1:8765/index.html
+playwright-cli -s=oche-regression run-code --filename=tests/player-trends-browser-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/playing-order-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/lineup-drag-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/standby-roast-check.js

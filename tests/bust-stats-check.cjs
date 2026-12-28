@@ -11,7 +11,7 @@ vm.runInContext([
   extract('  function derive(match)', '  function validData'),
   extract('  function hitFromCode', '  function validBoardPosition'),
   extract('  function hitSequence', '  const dartDesigns='),
-  extract('  function playerStats(id)', '  function renderPlayers'),
+  extract('  function playerStats(', '  function renderPlayers'),
 ].join('\n'), context);
 const visit = (total, extra = {}) => ({ total, darts: 3, bust: false, double: false, ...extra });
 let serial = 0;

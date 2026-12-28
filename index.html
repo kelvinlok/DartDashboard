@@ -1504,6 +1504,36 @@
       .pose-holiday-cheer .dance-upper{transform:translateY(-4px)}
     }
   </style>
+  <style>
+    /* Player history. Both plots share one game selector and horizontal scale. */
+    .profile-identity{min-width:0;flex:1}
+    .profile-identity small{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+    .player-trends{position:relative;margin:0 0 22px;font-size:12px;font-variant-numeric:tabular-nums;--left:41px;--right:16px}
+    .trend-legend{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+    .trend-win{--series:var(--orange)}
+    .trend-noob{--series:var(--triple)}
+    .trend-points{--series:var(--double)}
+    .trend-legend span{display:inline-flex;align-items:center;gap:6px}
+    .trend-legend span:before{content:"";width:15px;border-top:2px solid var(--series)}
+    .trend-legend .trend-noob:before{border-top-style:dashed}
+    .trend-legend strong{color:var(--series);font-size:15px}
+    .trend-plot{width:calc(100% - var(--left) - var(--right));height:90px;margin:18px var(--right) 22px var(--left);overflow:visible}
+    .trend-plot text{fill:var(--muted);font-size:11px}
+    .trend-plot line{stroke:var(--line)}
+    .trend-plot .trend-guide{stroke:var(--muted);stroke-dasharray:2 4;opacity:.7}
+    .trend-plot polyline{fill:none;stroke:var(--series);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+    .trend-plot .trend-noob polyline{stroke-dasharray:5 5}
+    .trend-plot circle{fill:var(--series);stroke:var(--paper);stroke-width:1.5}
+    .trend-plot .trend-noob circle{fill:none;stroke:var(--series);stroke-width:2}
+    .player-trends figcaption{margin:30px var(--right) 0 var(--left);color:var(--muted);text-align:center}
+    .player-trends figcaption strong{color:var(--ink)}
+    .player-trends input{position:absolute;top:0;left:var(--left);width:calc(100% - var(--left) - var(--right));height:100%;opacity:0;cursor:crosshair;margin:0;touch-action:pan-y;appearance:none}
+    /* A native thumb would inset each end of the selectable range from the plotted points. */
+    .player-trends input::-webkit-slider-thumb{appearance:none;width:0;height:1px}
+    .player-trends input::-moz-range-thumb{width:0;border:0}
+    .player-trends:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:5px;border-radius:4px}
+    .trends-empty{font-size:12px;color:var(--muted);margin:0 0 22px;line-height:1.6}
+  </style>
 </head>
 <body>
   <div class="xmas-lights" aria-hidden="true"><svg viewBox="0 0 1200 28" preserveAspectRatio="none" fill="none"><path d="M0 4 Q50 19 100 4  Q150 19 200 4  Q250 19 300 4  Q350 19 400 4  Q450 19 500 4  Q550 19 600 4  Q650 19 700 4  Q750 19 800 4  Q850 19 900 4  Q950 19 1000 4  Q1050 19 1100 4  Q1150 19 1200 4" stroke="#1d4433" stroke-width="1.6"/><g class="xmas-bulb b1"><line x1="25" y1="9" x2="25" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="25" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="25" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="75" y1="15" x2="75" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="75" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="75" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="125" y1="9" x2="125" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="125" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="125" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="175" y1="15" x2="175" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="175" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="175" cy="23" r="3.4" fill="#38d98b"/></g><g class="xmas-bulb b1"><line x1="225" y1="9" x2="225" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="225" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="225" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="275" y1="15" x2="275" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="275" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="275" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="325" y1="9" x2="325" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="325" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="325" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="375" y1="15" x2="375" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="375" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="375" cy="23" r="3.4" fill="#38d98b"/></g><g class="xmas-bulb b1"><line x1="425" y1="9" x2="425" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="425" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="425" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="475" y1="15" x2="475" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="475" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="475" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="525" y1="9" x2="525" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="525" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="525" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="575" y1="15" x2="575" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="575" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="575" cy="23" r="3.4" fill="#38d98b"/></g><g class="xmas-bulb b1"><line x1="625" y1="9" x2="625" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="625" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="625" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="675" y1="15" x2="675" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="675" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="675" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="725" y1="9" x2="725" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="725" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="725" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="775" y1="15" x2="775" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="775" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="775" cy="23" r="3.4" fill="#38d98b"/></g><g class="xmas-bulb b1"><line x1="825" y1="9" x2="825" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="825" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="825" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="875" y1="15" x2="875" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="875" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="875" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="925" y1="9" x2="925" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="925" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="925" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="975" y1="15" x2="975" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="975" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="975" cy="23" r="3.4" fill="#38d98b"/></g><g class="xmas-bulb b1"><line x1="1025" y1="9" x2="1025" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="1025" cy="17" r="7" fill="#ffd35c" opacity=".22"/><circle cx="1025" cy="17" r="3.4" fill="#ffd35c"/></g><g class="xmas-bulb b2"><line x1="1075" y1="15" x2="1075" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="1075" cy="23" r="7" fill="#ff4b5c" opacity=".22"/><circle cx="1075" cy="23" r="3.4" fill="#ff4b5c"/></g><g class="xmas-bulb b3"><line x1="1125" y1="9" x2="1125" y2="13" stroke="#1c4232" stroke-width="2"/><circle cx="1125" cy="17" r="7" fill="#63f2e6" opacity=".22"/><circle cx="1125" cy="17" r="3.4" fill="#63f2e6"/></g><g class="xmas-bulb b4"><line x1="1175" y1="15" x2="1175" y2="19" stroke="#1c4232" stroke-width="2"/><circle cx="1175" cy="23" r="7" fill="#38d98b" opacity=".22"/><circle cx="1175" cy="23" r="3.4" fill="#38d98b"/></g></svg></div>
@@ -2179,13 +2209,127 @@
       <section class="arcade-history"><div class="visits-heading"><h2>Visit log</h2><span class="tag">${g.rows.length} visits${pendingHits(m).length?' · visit in progress':''}${rows.length>30?' · latest 30':''}</span></div>${visitsTable(m,rows)}</section></div>`;
     $('.precision-entry').addEventListener('toggle',event=>{precisionOpen=event.target.open;});
   }
-  function playerStats(id){
+  function playerStats(id,withTrends=false){
     let played=0,wins=0,noob=0,points=0,dartCount=0,best=0;
-    for(const m of data.matches){const i=m.players.findIndex(p=>p.id===id);if(i<0)continue;const g=liveGame(m);if(g.winner!==null){played++;if(g.winner===i)wins++;const final=g.legResults.at(-1);if(!m.abandoned&&m.players.length>1&&(m.players.length===2||final?.fullPlacements)&&final?.order.at(-1)===i)noob++;}points+=g.stats[i].points;dartCount+=g.stats[i].darts;best=Math.max(best,g.stats[i].best);}
-    return {played,wins,noob,average:dartCount?(points/dartCount*3).toFixed(1):'—',best};
+    let completedPoints=0,visits=0;
+    const trends=[];
+    // Keep chart work out of live scoring and preserve the order of saved matches.
+    const matches=withTrends?data.matches.filter(m=>m.players.some(p=>p.id===id))
+      .sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt)):data.matches;
+    for(const m of matches){
+      const i=m.players.findIndex(p=>p.id===id);
+      if(i<0)continue;
+      const g=liveGame(m),stat=g.stats[i];
+      points+=stat.points;
+      dartCount+=stat.darts;
+      best=Math.max(best,stat.best);
+      if(g.winner===null||m.abandoned)continue;
+      played++;
+      if(g.winner===i)wins++;
+      const final=g.legResults.at(-1);
+      if((m.players.length===2||final?.fullPlacements)&&final.order.at(-1)===i)noob++;
+      if(withTrends){
+        completedPoints+=stat.points;
+        visits+=stat.visits;
+        trends.push({played,winRate:100*wins/played,noobRate:100*noob/played,pointsPerVisit:visits?completedPoints/visits:null});
+      }
+    }
+    return {played,wins,noob,average:dartCount?(points/dartCount*3).toFixed(1):'—',best,trends};
   }
   function renderPlayers(){
-    $('#screen').innerHTML=`<div class="screen"><div class="page-top screen-top"><div><div class="breadcrumb"><span>Club</span><span>/</span><span>Players</span></div><h1>Players.</h1><p>Saved players. Every match adds to their story.</p></div><button class="btn dark" data-action="add-player">${icon('plus')}Add player</button></div><div class="profile-grid">${data.players.map(p=>{const s=playerStats(p.id);return `<section class="profile"><div class="profile-head">${rewardAvatar(p,playerAvatar(p))}<h2>${rewardName(p)}</h2><button class="icon-btn" data-action="edit-player" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${icon('edit')}</button></div><div class="profile-stats"><div><strong>${s.played}</strong><span>Matches</span></div><div><strong>${s.wins}</strong><span>Wins</span></div><div title="Completed games finished in last place"><strong>${s.noob}</strong><span>Noob</span></div><div><strong>${s.average}</strong><span>3-dart avg.</span></div></div><div class="profile-reward-actions"><button class="btn armory-open" data-action="achievements" data-id="${esc(p.id)}">${icon('trophy')}Achievements · ${achievementLevelCount(p.id)} / ${achievementLevelTotal}</button><button class="btn armory-open" data-action="dart-armory" data-id="${esc(p.id)}">${icon('dart')}Dart armory · ${equippedDart(p).name}</button></div>${medalShelf(p)}<div class="profile-foot">Best visit: ${s.best||'—'} <span style="margin:0 8px">·</span> ${s.played?Math.round(s.wins/s.played*100):0}% win rate</div></section>`;}).join('')}</div>${!data.players.length?'<div class="empty-screen"><h2>Your first player starts here.</h2><p>Add a name to join the next match.</p></div>':''}<p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Matches and wins count completed games. Noob counts last place in the final leg of completed games, excluding solo and older multiplayer games without final placements. Averages and best visits include all saved games, excluding bust visits.</p></div>`;
+    const stats=data.players.map(p=>playerStats(p.id,true));
+    $('#screen').innerHTML=`<div class="screen">
+      <div class="page-top screen-top"><div><div class="breadcrumb"><span>Club</span><span>/</span><span>Players</span></div><h1>Players.</h1><p>Hover, tap or use the arrow keys to see running stats after each game.</p></div><button class="btn dark" data-action="add-player">${icon('plus')}Add player</button></div>
+      <div class="profile-grid">${data.players.map((p,index)=>{
+        const s=stats[index];
+        return `<section class="profile">
+          <div class="profile-head">${rewardAvatar(p,playerAvatar(p))}<div class="profile-identity"><h2>${rewardName(p)}</h2><small>Best visit · ${s.best||'—'}</small></div><button class="icon-btn" data-action="edit-player" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${icon('edit')}</button></div>
+          <div class="profile-stats"><div><strong>${s.played}</strong><span>Matches</span></div><div><strong>${s.wins}</strong><span>Wins</span></div><div title="Completed games finished in last place"><strong>${s.noob}</strong><span>Noob</span></div><div><strong>${s.average}</strong><span>3-dart avg.</span></div></div>
+          ${s.played?'<figure class="player-trends"></figure>':'<p class="trends-empty">Finish a game to see win rate, Noob rate and average points per visit.</p>'}
+          <div class="profile-reward-actions"><button class="btn armory-open" data-action="achievements" data-id="${esc(p.id)}">${icon('trophy')}Achievements · ${achievementLevelCount(p.id)} / ${achievementLevelTotal}</button><button class="btn armory-open" data-action="dart-armory" data-id="${esc(p.id)}">${icon('dart')}Dart armory · ${equippedDart(p).name}</button></div>
+          ${medalShelf(p)}
+        </section>`;
+      }).join('')}</div>
+      ${!data.players.length?'<div class="empty-screen"><h2>Your first player starts here.</h2><p>Add a name to join the next match.</p></div>':''}
+      <p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Charts include all completed games. Noob rate is the share of games finished last in the final leg. Solo games and older games without final placements never count as last place. The 3-dart average and best visit include unfinished games. All scoring stats exclude busts.</p>
+    </div>`;
+    document.querySelectorAll('.profile-grid > .profile').forEach((profile,i)=>{
+      if(stats[i].played)renderPlayerTrends(profile.querySelector('.player-trends'),data.players[i],stats[i].trends);
+    });
+  }
+  function renderPlayerTrends(figure,player,trends){
+    const count=trends.length;
+    const x=game=>count===1?50:100*(game-1)/(count-1);
+    const scores=trends.map(t=>t.pointsPerVisit).filter(v=>v!==null);
+    const low=scores.length?Math.max(0,Math.floor(Math.min(...scores)/10)*10-10):0;
+    const high=scores.length?Math.min(180,Math.ceil(Math.max(...scores)/10)*10+10):180;
+    const series=[
+      {key:'winRate',name:'Win rate',style:'win',y:v=>100-v},
+      {key:'noobRate',name:'Noob rate',style:'noob',y:v=>100-v},
+      {key:'pointsPerVisit',name:'Average points per visit',style:'points',y:v=>100*(high-v)/(high-low)}
+    ];
+    function line({key,style,y}){
+      const coords=trends.filter(t=>t[key]!==null).map(t=>`${x(t.played).toFixed(3)},${y(t[key]).toFixed(3)}`).join(' ');
+      if(!coords)return '<text x="50%" y="33%" text-anchor="middle">No eligible visits yet</text>';
+      return `<g class="trend-${style}">
+        <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><polyline points="${coords}"/></svg>
+        <circle r="${style==='noob'?5:4}"/>
+      </g>`;
+    }
+    function plot(metrics,min,max,unit,ticks=''){
+      return `<div class="trend-legend">${metrics.map(m=>`<span class="trend-${m.style}">${m.name} <strong></strong></span>`).join('')}</div>
+        <svg class="trend-plot" aria-hidden="true">
+          ${[0,50,100].map(y=>`<line y1="${y}%" y2="${y}%" x2="100%"/><text x="-9" y="${y}%" dy=".35em" text-anchor="end">${max-(max-min)*y/100}${unit}</text>`).join('')}
+          <line class="trend-guide" y2="100%"/>
+          ${metrics.map(line).join('')}${ticks}
+        </svg>`;
+    }
+    const tickCount=Math.min(count,5);
+    const ticks=Array.from({length:tickCount},(_,i)=>{
+      const game=count===1?1:1+Math.round(i*(count-1)/(tickCount-1));
+      return `<text x="${x(game)}%" y="100%" dy="19" text-anchor="middle">${game}</text>`;
+    }).join('');
+    figure.innerHTML=plot(series.slice(0,2),0,100,'%')+plot(series.slice(2),low,high,'',ticks)+`
+      <figcaption>Games played <strong></strong></figcaption>
+      ${count>1?`<input type="range" min="1" max="${count}" value="${count}" aria-label="Games played by ${esc(player.name)}">`:''}`;
+    const slider=figure.querySelector('input');
+    let selected;
+    function show(game){
+      if(game===selected)return;
+      selected=game;
+      const t=trends[game-1],pos=x(game)+'%';
+      figure.querySelector('figcaption strong').textContent=game;
+      figure.querySelectorAll('.trend-guide').forEach(guide=>{
+        guide.setAttribute('x1',pos);
+        guide.setAttribute('x2',pos);
+      });
+      const values=series.map(({key,style,name,y})=>{
+        const value=t[key],marker=figure.querySelector(`.trend-${style} circle`);
+        if(marker){
+          marker.style.display=value===null?'none':'';
+          marker.setAttribute('cx',pos);
+          marker.setAttribute('cy',y(value)+'%');
+        }
+        const label=value===null?'—':style==='points'?value.toFixed(1):Number(value.toFixed(1))+'%';
+        figure.querySelector(`.trend-${style} strong`).textContent=label;
+        return `${name} ${label}`;
+      });
+      if(slider){
+        slider.value=game;
+        slider.setAttribute('aria-valuetext',`Game ${game} of ${count}, ${values.join(', ')}`);
+      }
+    }
+    show(count);
+    if(!slider)return;
+    slider.addEventListener('input',()=>show(slider.valueAsNumber));
+    slider.addEventListener('pointermove',event=>{
+      if(event.pointerType!=='mouse'||event.buttons)return;
+      const bounds=slider.getBoundingClientRect();
+      const fraction=Math.max(0,Math.min(1,(event.clientX-bounds.left)/bounds.width));
+      show(1+Math.round(fraction*(count-1)));
+    });
+    slider.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')show(count);});
+    slider.addEventListener('blur',()=>show(count));
   }
   function renderHistory(){
     const matches=data.matches.filter(m=>m.visits.length||pendingHits(m).length).slice().reverse();
