@@ -8,10 +8,11 @@ async page => {
     visits: totals.map(total => ({ total, darts: 3, double: false, bust: false })),
   });
   const matches = [
-    game(1, [a, b], [180, 20, 121]), game(2, [a, b], [180, 30, 121]),
+    game(1, [a, b], [180, 20, 121]), game(2, [a, b], [180, 30, 120, 0, 1]),
     game(3, [b, a], [180, 0, 121]), game(4, [c, a], [180, 100, 121]),
     game(5, [a, d], [60, 30]),
   ];
+  matches[1].visits.at(-1).darts = 1; // Alex checks out on a single 1.
   const previous = await page.evaluate(() => localStorage.getItem('oche.301.v1'));
   const viewport = page.viewportSize();
   try {
@@ -28,19 +29,21 @@ async page => {
     assert(await profiles.nth(2).locator('svg.trend-plot').count() === 2, 'Single-game plots are present');
     assert(await profiles.nth(3).locator('svg.trend-plot').count() === 0, 'Unfinished games do not create points');
     const values = i => profiles.nth(i).locator('.player-trends').evaluate(el =>
-      ['win', 'noob', 'points'].map(key => parseFloat(el.querySelector('.trend-' + key + ' strong').textContent)).join(','));
-    assert(await values(2) === '100,0,150.5', 'Single-game player has all three values');
+      ['win', 'noob', 'points', 'darts'].map(key => el.querySelector('.trend-' + key + ' strong').textContent).join(','));
+    assert(await values(2) === '100%,0%,150.5,150.5', 'Full visits give matching averages');
     const range = profiles.first().locator('.player-trends input[type=range]');
-    assert(await range.inputValue() === '4' && await values(0) === '50,50,117', 'Latest totals use six visits in four completed games');
+    const latest = '50%,50%,100.3,110.8';
+    assert(await range.inputValue() === '4' && await values(0) === latest, 'Four completed games contribute 702 points in seven visits and 19 darts');
     await range.press('Home');
-    assert(await range.inputValue() === '1' && await values(0) === '100,0,150.5', 'Home shows the first game');
+    assert(await range.inputValue() === '1' && await values(0) === '100%,0%,150.5,150.5', 'Home shows the first game');
     await range.press('End');
-    assert(await range.inputValue() === '4' && await values(0) === '50,50,117', 'End restores the latest game');
+    assert(await range.inputValue() === '4' && await values(0) === latest, 'End restores the latest game');
+    assert(await charts.nth(1).locator('.trend-darts polyline').evaluate(line => line.points.numberOfItems) === 4, 'One 3-dart average per completed match');
     const plot = charts.first();
     assert(await plot.locator('polyline').first().evaluate(line => line.points.numberOfItems) === 4, 'One win rate point per completed match');
     const box = await plot.boundingBox();
     await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2);
-    assert(await range.inputValue() === '2' && await values(0) === '100,0,150.5', 'Hover updates both plots at game two');
+    assert(await range.inputValue() === '2' && await values(0) === '100%,0%,120.4,138.9', 'Hover shows the one-dart checkout at game two');
     await page.mouse.move(0, 0);
     assert(await range.inputValue() === '4', 'Leaving the plot returns to the latest game');
     await page.setViewportSize({ width: 390, height: 844 });

@@ -32,6 +32,10 @@ assert.deepEqual(trends('b'), [
   [3, percent(200 / 3), percent(100 / 3), 602 / 6],
   [4, 50, 25, 622 / 7],
 ], 'Running figures use completed games in start order, retaining ties and weighting by visits');
+const dartAverages = id => Array.from(context.playerStats(id, true).trends, t => t.threeDartAverage);
+assert.deepEqual(dartAverages('b').map(n => n.toFixed(4)),
+  [0, 301 * 3 / 10, 602 * 3 / 16, 622 * 3 / 19].map(n => n.toFixed(4)),
+  'Use actual darts, including misses and a one-dart checkout, excluding busts, unfinished games and abandoned games');
 assert.deepEqual(context.data.matches, original, 'Computing trends preserves saved match order');
 assert.deepEqual(trends('c'), [[1, 0, 0, 10]], 'Each player starts at game one');
 assert.deepEqual(trends('d'), [], 'No games means no points');
@@ -47,4 +51,5 @@ multi.visits.pop();
 assert.deepEqual(trends('b'), [], 'Undoing the final placement removes the incomplete game');
 context.data.matches = [match(1, 'ab', [180, { total: 20, bust: true }, 121])];
 assert.deepEqual(trends('b'), [[1, 0, 100, null]], 'No eligible visits leaves the average undefined');
+assert.deepEqual(dartAverages('b'), [null], 'A player with only busts has no 3-dart average');
 console.log('Player trend checks passed.');

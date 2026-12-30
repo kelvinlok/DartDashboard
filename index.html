@@ -1513,18 +1513,19 @@
     .trend-win{--series:var(--orange)}
     .trend-noob{--series:var(--triple)}
     .trend-points{--series:var(--double)}
+    .trend-darts{--series:#ff9785}
     .trend-legend span{display:inline-flex;align-items:center;gap:6px}
     .trend-legend span:before{content:"";width:15px;border-top:2px solid var(--series)}
-    .trend-legend .trend-noob:before{border-top-style:dashed}
+    .trend-legend span+span:before{border-top-style:dashed}
     .trend-legend strong{color:var(--series);font-size:15px}
     .trend-plot{width:calc(100% - var(--left) - var(--right));height:90px;margin:18px var(--right) 22px var(--left);overflow:visible}
     .trend-plot text{fill:var(--muted);font-size:11px}
     .trend-plot line{stroke:var(--line)}
     .trend-plot .trend-guide{stroke:var(--muted);stroke-dasharray:2 4;opacity:.7}
     .trend-plot polyline{fill:none;stroke:var(--series);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-    .trend-plot .trend-noob polyline{stroke-dasharray:5 5}
+    .trend-plot g+g polyline{stroke-dasharray:5 5}
     .trend-plot circle{fill:var(--series);stroke:var(--paper);stroke-width:1.5}
-    .trend-plot .trend-noob circle{fill:none;stroke:var(--series);stroke-width:2}
+    .trend-plot g+g circle{fill:none;stroke:var(--series);stroke-width:2}
     .player-trends figcaption{margin:30px var(--right) 0 var(--left);color:var(--muted);text-align:center}
     .player-trends figcaption strong{color:var(--ink)}
     .player-trends input{position:absolute;top:0;left:var(--left);width:calc(100% - var(--left) - var(--right));height:100%;opacity:0;cursor:crosshair;margin:0;touch-action:pan-y;appearance:none}
@@ -2054,7 +2055,7 @@
   function save(){achievementCache=null;ensureAvatars(data);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));storageOK=true;}catch(e){storageOK=false;toast('Storage is unavailable or full. Export your data to keep it.');}updateSaved();}
   function updateSaved(){const state=$('#save-state');state.classList.toggle('error',!storageOK);state.innerHTML=`<span class="dot"></span>${storageOK?'Saved on this device':'Not saved · export data'}`;const note=$('.scoring-note');if(note){note.classList.toggle('error',!storageOK);note.innerHTML=`${icon('shield')}${storageOK?'Every dart saved on this device.':'Not saved. Export your data before closing this tab.'}`;}}
   const current=()=>data.matches.find(m=>m.id===data.currentId);
-  const avg=stat=>stat.darts?(stat.points/stat.darts*3).toFixed(1):'—';
+  const avg=stat=>threeDartAverage(stat.points,stat.darts)?.toFixed(1)??'—';
   function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);}
   function announce(message){$('#announcement').textContent=message;}
 
@@ -2211,7 +2212,7 @@
   }
   function playerStats(id,withTrends=false){
     let played=0,wins=0,noob=0,points=0,dartCount=0,best=0;
-    let completedPoints=0,visits=0;
+    let completedPoints=0,completedDarts=0,visits=0;
     const trends=[];
     // Keep chart work out of live scoring and preserve the order of saved matches.
     const matches=withTrends?data.matches.filter(m=>m.players.some(p=>p.id===id))
@@ -2230,11 +2231,19 @@
       if((m.players.length===2||final?.fullPlacements)&&final.order.at(-1)===i)noob++;
       if(withTrends){
         completedPoints+=stat.points;
+        completedDarts+=stat.darts;
         visits+=stat.visits;
-        trends.push({played,winRate:100*wins/played,noobRate:100*noob/played,pointsPerVisit:visits?completedPoints/visits:null});
+        trends.push({
+          played,winRate:100*wins/played,noobRate:100*noob/played,
+          pointsPerVisit:visits?completedPoints/visits:null,
+          threeDartAverage:threeDartAverage(completedPoints,completedDarts)
+        });
       }
     }
-    return {played,wins,noob,average:dartCount?(points/dartCount*3).toFixed(1):'—',best,trends};
+    return {played,wins,noob,average:threeDartAverage(points,dartCount)?.toFixed(1)??'—',best,trends};
+  }
+  function threeDartAverage(points,darts){
+    return darts?points/darts*3:null;
   }
   function renderPlayers(){
     const stats=data.players.map(p=>playerStats(p.id,true));
@@ -2245,13 +2254,13 @@
         return `<section class="profile">
           <div class="profile-head">${rewardAvatar(p,playerAvatar(p))}<div class="profile-identity"><h2>${rewardName(p)}</h2><small>Best visit · ${s.best||'—'}</small></div><button class="icon-btn" data-action="edit-player" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${icon('edit')}</button></div>
           <div class="profile-stats"><div><strong>${s.played}</strong><span>Matches</span></div><div><strong>${s.wins}</strong><span>Wins</span></div><div title="Completed games finished in last place"><strong>${s.noob}</strong><span>Noob</span></div><div><strong>${s.average}</strong><span>3-dart avg.</span></div></div>
-          ${s.played?'<figure class="player-trends"></figure>':'<p class="trends-empty">Finish a game to see win rate, Noob rate and average points per visit.</p>'}
+          ${s.played?'<figure class="player-trends"></figure>':'<p class="trends-empty">Finish a game to see win rate, Noob rate, points per visit and 3-dart average.</p>'}
           <div class="profile-reward-actions"><button class="btn armory-open" data-action="achievements" data-id="${esc(p.id)}">${icon('trophy')}Achievements · ${achievementLevelCount(p.id)} / ${achievementLevelTotal}</button><button class="btn armory-open" data-action="dart-armory" data-id="${esc(p.id)}">${icon('dart')}Dart armory · ${equippedDart(p).name}</button></div>
           ${medalShelf(p)}
         </section>`;
       }).join('')}</div>
       ${!data.players.length?'<div class="empty-screen"><h2>Your first player starts here.</h2><p>Add a name to join the next match.</p></div>':''}
-      <p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Charts include all completed games. Noob rate is the share of games finished last in the final leg. Solo games and older games without final placements never count as last place. The 3-dart average and best visit include unfinished games. All scoring stats exclude busts.</p>
+      <p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Charts use completed games only. The 3-dart average and best visit above the charts also include unfinished games. All scoring stats exclude busts. Noob rate is the share of games finished last in the final leg. Solo games and older games without final placements never count as last place.</p>
     </div>`;
     document.querySelectorAll('.profile-grid > .profile').forEach((profile,i)=>{
       if(stats[i].played)renderPlayerTrends(profile.querySelector('.player-trends'),data.players[i],stats[i].trends);
@@ -2260,28 +2269,33 @@
   function renderPlayerTrends(figure,player,trends){
     const count=trends.length;
     const x=game=>count===1?50:100*(game-1)/(count-1);
-    const scores=trends.map(t=>t.pointsPerVisit).filter(v=>v!==null);
-    const low=scores.length?Math.max(0,Math.floor(Math.min(...scores)/10)*10-10):0;
-    const high=scores.length?Math.min(180,Math.ceil(Math.max(...scores)/10)*10+10):180;
+    const scores=trends.flatMap(t=>[t.pointsPerVisit,t.threeDartAverage]).filter(v=>v!==null);
+    const low=scores.length?Math.max(0,Math.floor((Math.min(...scores)-2)/5)*5):0;
+    const high=scores.length?Math.min(180,Math.ceil((Math.max(...scores)+2)/5)*5):180;
+    const scoreY=v=>100*(high-v)/(high-low);
+    const rateLabel=v=>Number(v.toFixed(1))+'%';
+    const scoreLabel=v=>v.toFixed(1);
     const series=[
-      {key:'winRate',name:'Win rate',style:'win',y:v=>100-v},
-      {key:'noobRate',name:'Noob rate',style:'noob',y:v=>100-v},
-      {key:'pointsPerVisit',name:'Average points per visit',style:'points',y:v=>100*(high-v)/(high-low)}
+      {key:'winRate',name:'Win rate',style:'win',y:v=>100-v,format:rateLabel},
+      {key:'noobRate',name:'Noob rate',style:'noob',y:v=>100-v,format:rateLabel},
+      {key:'pointsPerVisit',name:'Average points per visit',short:'Points/visit',style:'points',y:scoreY,format:scoreLabel},
+      {key:'threeDartAverage',name:'3-dart average',short:'3-dart avg.',style:'darts',y:scoreY,format:scoreLabel}
     ];
-    function line({key,style,y}){
+    function line({key,style,y},index){
       const coords=trends.filter(t=>t[key]!==null).map(t=>`${x(t.played).toFixed(3)},${y(t[key]).toFixed(3)}`).join(' ');
-      if(!coords)return '<text x="50%" y="33%" text-anchor="middle">No eligible visits yet</text>';
+      if(!coords)return '';
       return `<g class="trend-${style}">
         <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" overflow="visible"><polyline points="${coords}"/></svg>
-        <circle r="${style==='noob'?5:4}"/>
+        <circle r="${index===0?4:5}"/>
       </g>`;
     }
     function plot(metrics,min,max,unit,ticks=''){
-      return `<div class="trend-legend">${metrics.map(m=>`<span class="trend-${m.style}">${m.name} <strong></strong></span>`).join('')}</div>
+      const lines=metrics.map(line).join('')||'<text x="50%" y="33%" text-anchor="middle">No eligible visits yet</text>';
+      return `<div class="trend-legend">${metrics.map(m=>`<span class="trend-${m.style}" title="${m.name}">${m.short||m.name} <strong></strong></span>`).join('')}</div>
         <svg class="trend-plot" aria-hidden="true">
           ${[0,50,100].map(y=>`<line y1="${y}%" y2="${y}%" x2="100%"/><text x="-9" y="${y}%" dy=".35em" text-anchor="end">${max-(max-min)*y/100}${unit}</text>`).join('')}
           <line class="trend-guide" y2="100%"/>
-          ${metrics.map(line).join('')}${ticks}
+          ${lines}${ticks}
         </svg>`;
     }
     const tickCount=Math.min(count,5);
@@ -2303,14 +2317,14 @@
         guide.setAttribute('x1',pos);
         guide.setAttribute('x2',pos);
       });
-      const values=series.map(({key,style,name,y})=>{
+      const values=series.map(({key,style,name,y,format})=>{
         const value=t[key],marker=figure.querySelector(`.trend-${style} circle`);
         if(marker){
           marker.style.display=value===null?'none':'';
           marker.setAttribute('cx',pos);
           marker.setAttribute('cy',y(value)+'%');
         }
-        const label=value===null?'—':style==='points'?value.toFixed(1):Number(value.toFixed(1))+'%';
+        const label=value===null?'—':format(value);
         figure.querySelector(`.trend-${style} strong`).textContent=label;
         return `${name} ${label}`;
       });

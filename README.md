@@ -28,10 +28,13 @@ Player profiles include **Noob**: the number of completed games finished in last
 
 ## Player charts
 
-Open **Players** to see each player’s running stats. The x-axis counts their completed games in start order. A multi-leg match counts as one game. Hover or tap a chart, or focus it and use the arrow keys, to see all three values after a particular game.
+Open **Players** to see each player’s running stats. The x-axis counts their completed games in start order. A multi-leg match counts as one game. Hover or tap a chart, or focus it and use the arrow keys, to see all four values after a particular game.
 
 - **Win rate** and **Noob rate** show wins and last-place finishes as percentages of all games completed so far.
-- **Average points per visit** divides total points by total non-bust visits across those games. A short checkout counts as one visit, as does a visit with zero points. A dash means the player has no eligible visits yet.
+- **Average points per visit** divides total points by total visits. A short checkout counts as one visit, as does a visit with zero points.
+- **3-dart average** divides total points by darts thrown and multiplies by three. A two-dart checkout contributes only two darts.
+
+Both averages exclude every dart in a bust visit. A dash means the player has no eligible visits yet. The profile’s 3-dart average also includes unfinished games, so it can differ from the chart.
 
 ## Player avatars
 
