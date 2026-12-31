@@ -21,6 +21,7 @@ async page => {
       { version: 1, players, matches, currentId: 'game-5' });
     await page.reload();
     await page.locator('[data-tab="players"]').first().click();
+    await page.locator('#results-year').selectOption('2026');
     const profiles = page.locator('.profile');
     assert(await profiles.count() === 4, 'All fixture players loaded');
     const charts = profiles.locator('svg.trend-plot');

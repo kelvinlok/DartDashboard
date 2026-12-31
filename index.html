@@ -392,6 +392,10 @@
     .match-status .dot{color:var(--status-dot);box-shadow:0 0 9px var(--status-dot);animation:live-pulse 2s ease-in-out infinite}
     .screen-top{margin-bottom:26px;align-items:flex-end}
     .screen-top p{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+    .results-actions{flex-shrink:0;flex-wrap:wrap}
+    .year-filter{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink-soft)}
+    .year-filter .select-input{width:auto;min-height:42px;padding:9px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+    .year-filter .select-input:hover{border-color:var(--accent)}
 
     /* 3-column arcade workspace */
     .arcade-layout{display:grid;grid-template-columns:272px minmax(340px,1fr) 316px;gap:28px;align-items:start}
@@ -764,7 +768,7 @@
     .history-result{font-size:13px;font-weight:600;color:var(--accent);text-align:right;line-height:1.5}
     .history-result small{display:block;color:var(--muted);font-size:12px;font-weight:500}
     .empty-screen{display:grid;place-items:center;padding:72px 24px;text-align:center;background:var(--panel-bg);border:1px dashed var(--line-strong);border-radius:18px}
-    .empty-screen svg{width:52px;height:52px;color:var(--accent);opacity:.7;margin-bottom:14px}
+    .empty-screen>svg{width:52px;height:52px;color:var(--accent);opacity:.7;margin-bottom:14px}
     .empty-screen h2{font-family:var(--font-display);font-size:24px;font-weight:700;margin:0 0 8px}
     .empty-screen p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 20px}
 
@@ -1258,8 +1262,11 @@
     }
 
     /* Tablet & mid desktop */
-    @media(max-width:1180px){
+    @media(max-width:1280px){
       .app-header{padding:var(--header-pad-top) 24px 0;gap:18px}
+      .nav button,.nav a{padding-inline:9px}
+    }
+    @media(max-width:1180px){
       main{padding:22px 24px}
       .arcade-layout{grid-template-columns:220px minmax(280px,1fr) 268px;gap:18px}
       .arcade-player{gap:9px;padding:11px 10px}
@@ -1301,12 +1308,16 @@
       .header-actions{gap:8px}
     }
 
-    @media(min-width:681px) and (max-width:940px){
+    @media(min-width:681px) and (max-width:1040px){
       .app-header{padding:var(--header-pad-top) 16px 0;gap:10px}
       .brand-sub{max-width:105px}
       .nav button,.nav a{padding:7px 8px;font-size:11.5px;gap:4px}
       .header-actions .btn{padding-left:9px;padding-right:9px;gap:5px;white-space:nowrap;font-size:12px}
       .header-actions .sound-toggle{min-width:74px}
+    }
+    @media(min-width:681px) and (max-width:860px){
+      .nav-room,.nav svg,.sound-toggle span{display:none}
+      .header-actions .sound-toggle{min-width:36px;width:36px;padding:7px}
     }
 
     /* Mobile */
@@ -1398,6 +1409,7 @@
       .theme-card-body{padding:16px 16px 18px}
       .screen-top{flex-direction:column;align-items:flex-start}
       .screen-top .btn{padding:9px 12px;white-space:nowrap}
+      .results-actions{width:100%;justify-content:space-between}
       .history-item{gap:12px;padding:14px 14px}
       .history-date{width:64px;padding:6px 5px;font-size:10px}
       .history-main strong{font-size:14px}
@@ -1486,6 +1498,7 @@
     /* Reduced motion accessibility */
     @media(prefers-reduced-motion:reduce){
       *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+      .dance-avatar[data-victory-pose] *{animation:none!important}
       .confetti,.arcade-fx,.board-stage:before,.xmas-snow{display:none!important}
       .board-segment.hit-flash{fill:var(--accent)}
       .interactive-board{filter:none}
@@ -1591,7 +1604,9 @@
   const esc=(value)=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
   const initials=name=>name.trim().split(/\s+/).slice(0,2).map(n=>Array.from(n)[0]).join('').toUpperCase();
-  const dateLabel=value=>new Date(value).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  const dateLabel=(value,withYear=false)=>new Date(value).toLocaleDateString(undefined,{year:withYear?'numeric':undefined,month:'short',day:'numeric'});
+  const matchYear=m=>new Date(m.startedAt).getFullYear();
+  const hasDarts=m=>m.visits.length>0||pendingHits(m).length>0;
   let data,tab='match',toastTimer,storageOK=true,pendingImport=null,precisionMultiplier='S',precisionOpen=false,boardFocus='T20',fxTimer,audioContext,nextPlayerTimer;
 
   // Extensible theme registry: add a new theme object here + a :root[data-theme="id"] CSS block.
@@ -2130,7 +2145,7 @@
     const p=data.players.find(p=>p.id===id);if(!p)return;
     armoryPlayerId=id;const wins=playerStats(id).wins,equipped=equippedDart(p),d=dartDesigns.find(d=>d.id===preview)||equipped;armoryPreview=d.id;
     const next=dartDesigns.find(d=>d.wins>wins),unlocked=wins>=d.wins,automatic=!p.dartStyle||p.dartStyle==='auto';
-    openDialog('Dart armory',`<div class="armory-summary"><span>${esc(p.name)}</span><strong>${wins} <small>WINS</small></strong></div><div class="armory-showcase" style="--reward:${d.color}">${dartPreview(d)}<span class="eyebrow">${unlocked?'UNLOCKED':d.wins+' WINS TO UNLOCK'}</span><h3>${d.name}</h3><p>${d.desc}</p></div><div class="armory-progress"><label for="win-progress">${next?`${next.wins-wins} more win${next.wins-wins===1?'':'s'} to ${next.name}`:'All designs unlocked. You reached the final tier.'}</label><progress id="win-progress" max="${next?next.wins:50}" value="${Math.min(wins,50)}"></progress></div><div class="dart-ladder" role="group" aria-label="Preview dart designs">${dartDesigns.map(item=>`<button class="dart-tier ${item.id===d.id?'selected':''}" data-action="preview-dart" data-design="${item.id}" aria-pressed="${item.id===d.id}" style="--reward:${item.color}" aria-label="${item.name}, ${item.wins} wins, ${wins>=item.wins?'unlocked':'locked'}">${dartPreview(item)}<strong>${item.name}</strong><small>${item.wins===0?'STARTER':item.wins+' WINS'}${wins<item.wins?' · LOCKED':''}</small></button>`).join('')}</div><div class="armory-actions"><button class="btn primary" data-action="equip-dart" data-design="${d.id}" ${!unlocked?'disabled':''}>${!unlocked?d.wins-wins+' more wins needed':!automatic&&equipped.id===d.id?'Equipped':'Equip '+d.name}</button><button class="btn" data-action="equip-dart" data-design="auto" aria-pressed="${automatic}">${automatic?'✓ Auto-upgrade on':'Use best unlocked'}</button></div><p class="armory-note">Completed match wins unlock designs. Auto-upgrade equips your best earned dart. Deleting a win or undoing a victory recalculates unlocks.</p>`);
+    openDialog('Dart armory',`<div class="armory-summary"><span>${esc(p.name)}</span><strong>${wins} <small>LIFETIME WINS</small></strong></div><div class="armory-showcase" style="--reward:${d.color}">${dartPreview(d)}<span class="eyebrow">${unlocked?'UNLOCKED':d.wins+' WINS TO UNLOCK'}</span><h3>${d.name}</h3><p>${d.desc}</p></div><div class="armory-progress"><label for="win-progress">${next?`${next.wins-wins} more win${next.wins-wins===1?'':'s'} to ${next.name}`:'All designs unlocked. You reached the final tier.'}</label><progress id="win-progress" max="${next?next.wins:50}" value="${Math.min(wins,50)}"></progress></div><div class="dart-ladder" role="group" aria-label="Preview dart designs">${dartDesigns.map(item=>`<button class="dart-tier ${item.id===d.id?'selected':''}" data-action="preview-dart" data-design="${item.id}" aria-pressed="${item.id===d.id}" style="--reward:${item.color}" aria-label="${item.name}, ${item.wins} wins, ${wins>=item.wins?'unlocked':'locked'}">${dartPreview(item)}<strong>${item.name}</strong><small>${item.wins===0?'STARTER':item.wins+' WINS'}${wins<item.wins?' · LOCKED':''}</small></button>`).join('')}</div><div class="armory-actions"><button class="btn primary" data-action="equip-dart" data-design="${d.id}" ${!unlocked?'disabled':''}>${!unlocked?d.wins-wins+' more wins needed':!automatic&&equipped.id===d.id?'Equipped':'Equip '+d.name}</button><button class="btn" data-action="equip-dart" data-design="auto" aria-pressed="${automatic}">${automatic?'✓ Auto-upgrade on':'Use best unlocked'}</button></div><p class="armory-note">Completed match wins unlock designs. Auto-upgrade equips your best earned dart. Deleting a win or undoing a victory recalculates unlocks.</p>`);
   }
   function equipDart(id){const p=data.players.find(p=>p.id===armoryPlayerId);if(!p)return;const d=dartDesigns.find(d=>d.id===id);if(id!=='auto'&&(!d||playerStats(p.id).wins<d.wins))return;p.dartStyle=id;save();render();armoryDialog(p.id,id==='auto'?undefined:id);toast(id==='auto'?'Auto-upgrade enabled.':d.name+' equipped.');}
   function interactiveBoard(hits,locked,route,positions=[],owner=current().players[0]){
@@ -2210,13 +2225,40 @@
       <section class="arcade-history"><div class="visits-heading"><h2>Visit log</h2><span class="tag">${g.rows.length} visits${pendingHits(m).length?' · visit in progress':''}${rows.length>30?' · latest 30':''}</span></div>${visitsTable(m,rows)}</section></div>`;
     $('.precision-entry').addEventListener('toggle',event=>{precisionOpen=event.target.open;});
   }
-  function playerStats(id,withTrends=false){
+  // The two results pages share a filter. A null selection follows the local calendar.
+  let resultsYear=null;
+  function selectResultsYear(year){
+    resultsYear=year===new Date().getFullYear()?null:year;
+  }
+  function resultsForYear(){
+    const thisYear=new Date().getFullYear();
+    const saved=data.matches.filter(hasDarts);
+    const years=new Set([thisYear,...saved.map(matchYear)]);
+    if(resultsYear!=='all'&&!years.has(resultsYear))resultsYear=null;
+    const year=resultsYear??thisYear;
+    const matches=year==='all'?saved:saved.filter(m=>matchYear(m)===year);
+    const options=Array.from(years).sort((a,b)=>b-a).concat('all');
+    const yearFilter=`<div class="year-filter"><label for="results-year">Year</label>
+      <select id="results-year" class="select-input">${options.map(y=>`<option value="${y}" ${y===year?'selected':''}>${y==='all'?'All years':y}</option>`).join('')}</select></div>`;
+    return {year,matches,yearFilter,hasHistory:saved.length>0};
+  }
+  // Refresh an open results page at midnight, even if there's no new match.
+  function watchNewYear(){
+    const now=new Date(),year=now.getFullYear();
+    const delay=new Date(year+1,0,1)-now;
+    setTimeout(()=>{
+      if(new Date().getFullYear()!==year && $('#results-year'))render();
+      watchNewYear();
+    },Math.min(delay,2147483647)); // Maximum browser timeout is about 24 days.
+  }
+
+  function playerStats(id,withTrends=false,source=data.matches){
     let played=0,wins=0,noob=0,points=0,dartCount=0,best=0;
     let completedPoints=0,completedDarts=0,visits=0;
     const trends=[];
     // Keep chart work out of live scoring and preserve the order of saved matches.
-    const matches=withTrends?data.matches.filter(m=>m.players.some(p=>p.id===id))
-      .sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt)):data.matches;
+    const matches=withTrends?source.filter(m=>m.players.some(p=>p.id===id))
+      .sort((a,b)=>Date.parse(a.startedAt)-Date.parse(b.startedAt)):source;
     for(const m of matches){
       const i=m.players.findIndex(p=>p.id===id);
       if(i<0)continue;
@@ -2246,21 +2288,28 @@
     return darts?points/darts*3:null;
   }
   function renderPlayers(){
-    const stats=data.players.map(p=>playerStats(p.id,true));
+    const {year,matches,yearFilter,hasHistory}=resultsForYear();
+    const stats=data.players.map(p=>playerStats(p.id,true,matches));
+    const hint=stats.some(s=>s.played)?'Hover, tap or use the arrow keys to see running stats after each game.'
+      :hasHistory&&!matches.length?'Choose another year to see past results. Your achievements and darts carry over.'
+      :'Finish a match to see each player’s running stats.';
     $('#screen').innerHTML=`<div class="screen">
-      <div class="page-top screen-top"><div><div class="breadcrumb"><span>Club</span><span>/</span><span>Players</span></div><h1>Players.</h1><p>Hover, tap or use the arrow keys to see running stats after each game.</p></div><button class="btn dark" data-action="add-player">${icon('plus')}Add player</button></div>
+      <div class="page-top screen-top">
+        <div><div class="breadcrumb"><span>Club</span><span>/</span><span>Players</span></div><h1>Players.</h1><p>${hint}</p></div>
+        <div class="page-top-right results-actions">${yearFilter}<button class="btn dark" data-action="add-player">${icon('plus')}Add player</button></div>
+      </div>
       <div class="profile-grid">${data.players.map((p,index)=>{
         const s=stats[index];
         return `<section class="profile">
           <div class="profile-head">${rewardAvatar(p,playerAvatar(p))}<div class="profile-identity"><h2>${rewardName(p)}</h2><small>Best visit · ${s.best||'—'}</small></div><button class="icon-btn" data-action="edit-player" data-id="${esc(p.id)}" aria-label="Edit ${esc(p.name)}">${icon('edit')}</button></div>
           <div class="profile-stats"><div><strong>${s.played}</strong><span>Matches</span></div><div><strong>${s.wins}</strong><span>Wins</span></div><div title="Completed games finished in last place"><strong>${s.noob}</strong><span>Noob</span></div><div><strong>${s.average}</strong><span>3-dart avg.</span></div></div>
-          ${s.played?'<figure class="player-trends"></figure>':'<p class="trends-empty">Finish a game to see win rate, Noob rate, points per visit and 3-dart average.</p>'}
+          ${s.played?'<figure class="player-trends"></figure>':`<p class="trends-empty">No completed games${year==='all'?'':' in '+year}.</p>`}
           <div class="profile-reward-actions"><button class="btn armory-open" data-action="achievements" data-id="${esc(p.id)}">${icon('trophy')}Achievements · ${achievementLevelCount(p.id)} / ${achievementLevelTotal}</button><button class="btn armory-open" data-action="dart-armory" data-id="${esc(p.id)}">${icon('dart')}Dart armory · ${equippedDart(p).name}</button></div>
           ${medalShelf(p)}
         </section>`;
       }).join('')}</div>
       ${!data.players.length?'<div class="empty-screen"><h2>Your first player starts here.</h2><p>Add a name to join the next match.</p></div>':''}
-      <p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Charts use completed games only. The 3-dart average and best visit above the charts also include unfinished games. All scoring stats exclude busts. Noob rate is the share of games finished last in the final leg. Solo games and older games without final placements never count as last place.</p>
+      <p class="muted" style="font-size:12px;margin-top:32px;line-height:1.7">Matches count toward the year they started. Achievements and dart unlocks span all years. Charts use completed games only. The 3-dart average and best visit above the charts also include unfinished games. All scoring stats exclude busts. Noob rate is the share of games finished last in the final leg. Solo games and older games without final placements never count as last place.</p>
     </div>`;
     document.querySelectorAll('.profile-grid > .profile').forEach((profile,i)=>{
       if(stats[i].played)renderPlayerTrends(profile.querySelector('.player-trends'),data.players[i],stats[i].trends);
@@ -2346,8 +2395,26 @@
     slider.addEventListener('blur',()=>show(count));
   }
   function renderHistory(){
-    const matches=data.matches.filter(m=>m.visits.length||pendingHits(m).length).slice().reverse();
-    $('#screen').innerHTML=`<div class="screen"><div class="page-top screen-top"><div><div class="breadcrumb"><span>Club</span><span>/</span><span>History</span></div><h1>Match history.</h1><p>${matches.length} saved match${matches.length===1?'':'es'} · Your record, on this device.</p></div><button class="btn" data-action="export">${icon('download')}Export data</button></div>${matches.length?`<div class="history-list">${matches.map(m=>{const g=derive(m);return `<button class="history-item" data-action="match-detail" data-id="${esc(m.id)}"><div class="history-date">${esc(dateLabel(m.startedAt))}<br>${new Date(m.startedAt).getFullYear()}</div><div class="history-main"><strong>${m.players.map(p=>esc(p.name)).join(' <span style="margin:0 7px">vs</span> ')}</strong><span>301 · ${m.out==='double'?'Double':'Straight'} out · ${g.rows.length} visits</span></div><div class="history-result">${g.winner!==null?`${esc(m.players[g.winner].name)} won`:m.abandoned?'Ended early':'In progress'}<small>${g.wins.join(' – ')} in legs</small></div>${icon('arrow')}</button>`;}).join('')}</div>`:`<div class="empty-screen">${icon('history')}<h2>The board is a blank slate.</h2><p>Your matches will appear here after the first visit.</p><button class="btn dark" data-action="tab" data-tab="match">Go to match room ${icon('arrow')}</button></div>`}</div>`;
+    const {year,matches,yearFilter,hasHistory}=resultsForYear();
+    const list=matches.slice().reverse().map(m=>{
+      const g=derive(m);
+      return `<button class="history-item" data-action="match-detail" data-id="${esc(m.id)}">
+        <div class="history-date">${esc(dateLabel(m.startedAt))}<br>${matchYear(m)}</div>
+        <div class="history-main"><strong>${m.players.map(p=>esc(p.name)).join(' <span style="margin:0 7px">vs</span> ')}</strong><span>301 · ${m.out==='double'?'Double':'Straight'} out · ${g.rows.length} visits</span></div>
+        <div class="history-result">${g.winner!==null?`${esc(m.players[g.winner].name)} won`:m.abandoned?'Ended early':'In progress'}<small>${g.wins.join(' – ')} in legs</small></div>${icon('arrow')}
+      </button>`;
+    }).join('');
+    $('#screen').innerHTML=`<div class="screen">
+      <div class="page-top screen-top">
+        <div><div class="breadcrumb"><span>Club</span><span>/</span><span>History</span></div><h1>Match history.</h1><p>${matches.length} saved match${matches.length===1?'':'es'} ${year==='all'?'across all years':'in '+year}</p></div>
+        <div class="page-top-right results-actions">${yearFilter}<button class="btn" data-action="export">${icon('download')}Export all years</button></div>
+      </div>
+      ${matches.length?`<div class="history-list">${list}</div>`:`<div class="empty-screen">${icon('history')}
+        <h2>${year==='all'?'No matches yet.':'No matches in '+year+'.'}</h2>
+        <p>${hasHistory?'Choose another year to see past results.':'Matches appear here after the first dart.'}</p>
+        <button class="btn dark" data-action="tab" data-tab="match">Go to match room ${icon('arrow')}</button>
+      </div>`}
+    </div>`;
   }
   function themeMiniBoard(t){
     const b=t.board;
@@ -2370,6 +2437,8 @@
   function recordDart(code,position=null){
     const m=current(),before=liveGame(m),hit=hitFromCode(code);
     if(!hit||m.awaitingNext||before.winner!==null||$('#dialog').open)return;
+    // An empty board may have been prepared before New Year.
+    if(!hasDarts(m)&&matchYear(m)!==new Date().getFullYear())m.startedAt=new Date().toISOString();
     const achievementsBefore=achievementIndex();
     precisionOpen=$('.precision-entry')?.open||false;
     const player=before.turn;
@@ -2523,11 +2592,11 @@
   function playerDialog(id){const p=data.players.find(p=>p.id===id);avatarDraft={...(p?.avatar||uniqueAvatar(uid(),new Set(data.players.map(p=>JSON.stringify(p.avatar)))))};openDialog(p?'Edit player':'Meet your next regular',`<p>${p?'Player statistics stay with this profile when you change the name.':'Add a name. We’ll keep their scores and statistics here.'}</p><form id="player-form" data-id="${esc(id||'')}"><div class="field"><label for="player-name">Player name</label><input class="text-input" id="player-name" maxlength="32" required autocomplete="off" value="${p?esc(p.name):''}" placeholder="e.g. Jamie" autofocus><p id="player-error" class="input-error" role="alert" hidden></p></div>${avatarEditor()}<div class="dialog-actions">${p?'<button type="button" class="btn danger" data-action="remove-player" data-id="'+esc(p.id)+'">Remove player</button>':'<button type="button" class="btn" data-action="close-dialog">Cancel</button>'}<button type="submit" class="btn primary">${p?'Save changes':'Add player'}</button></div></form>`);$('#player-name').focus();}
   function savePlayer(form){const name=$('#player-name').value.trim(),id=form.dataset.id;if(!name||data.players.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase())){const error=$('#player-error');error.textContent=name?'A player with this name already exists.':'Enter a player name.';error.hidden=false;return;}const p=data.players.find(p=>p.id===id);if(p){p.name=name;p.avatar={...avatarDraft};const m=current();if(derive(m).winner===null)m.players.filter(p=>p.id===id).forEach(p=>p.name=name);}else data.players.push({id:uid(),name,avatar:{...avatarDraft}});save();closeDialog();render();toast(p?'Player updated.':'Player added.');}
   function removePlayerDialog(id){const p=data.players.find(p=>p.id===id);openDialog('Remove player?',`<p>Remove <strong>${esc(p.name)}</strong> from your player list? Their saved matches and current game will stay intact.</p><div class="dialog-actions"><button class="btn" data-action="close-dialog">Keep player</button><button class="btn danger" data-action="confirm-remove" data-id="${esc(id)}">Remove player</button></div>`);}
-  function matchDetail(id){const m=data.matches.find(m=>m.id===id),g=derive(m);openDialog('Match record',`<p>${esc(dateLabel(m.startedAt))} · 301 · ${m.out==='double'?'Double':'Straight'} out · ${m.bestOf===1?'Single leg':`First to ${Math.ceil(m.bestOf/2)} legs`}</p><div class="dialog-info" style="margin-bottom:22px">${g.winner!==null?`${esc(m.players[g.winner].name)} won the match`:m.abandoned?'Ended early':'Match in progress'}<br>${m.players.map((p,i)=>`${esc(p.name)}: ${g.wins[i]} leg${g.wins[i]===1?'':'s'}`).join(' · ')}</div>${g.ranked?g.legResults.map(result=>rankingsMarkup(m,result)).join(''):''}${visitsTable(m,historyRows(m),Infinity)}<div class="dialog-actions"><button class="btn danger" data-action="delete-match" data-id="${esc(id)}">Delete game</button><button class="btn" data-action="close-dialog">Close</button>${id===data.currentId?'<button class="btn primary" data-action="return-match">Go to match</button>':''}</div>`);}
+  function matchDetail(id){const m=data.matches.find(m=>m.id===id),g=derive(m);openDialog('Match record',`<p>${esc(dateLabel(m.startedAt,true))} · 301 · ${m.out==='double'?'Double':'Straight'} out · ${m.bestOf===1?'Single leg':`First to ${Math.ceil(m.bestOf/2)} legs`}</p><div class="dialog-info" style="margin-bottom:22px">${g.winner!==null?`${esc(m.players[g.winner].name)} won the match`:m.abandoned?'Ended early':'Match in progress'}<br>${m.players.map((p,i)=>`${esc(p.name)}: ${g.wins[i]} leg${g.wins[i]===1?'':'s'}`).join(' · ')}</div>${g.ranked?g.legResults.map(result=>rankingsMarkup(m,result)).join(''):''}${visitsTable(m,historyRows(m),Infinity)}<div class="dialog-actions"><button class="btn danger" data-action="delete-match" data-id="${esc(id)}">Delete game</button><button class="btn" data-action="close-dialog">Close</button>${id===data.currentId?'<button class="btn primary" data-action="return-match">Go to match</button>':''}</div>`);}
 
   function deleteMatchDialog(id){
     const m=data.matches.find(m=>m.id===id);if(!m)return;
-    openDialog('Delete this game?',`<p><strong>${m.players.map(p=>esc(p.name)).join(' vs ')}</strong><br>${esc(dateLabel(m.startedAt))}</p><p>This removes the game's scores and its contribution to player statistics. Player profiles are kept. This cannot be undone.${id===data.currentId?' A fresh game with the same players and rules will be ready in the match room.':''}</p><div class="dialog-actions"><button class="btn" data-action="match-detail" data-id="${esc(id)}" autofocus>Keep game</button><button class="btn danger" data-action="confirm-delete-match" data-id="${esc(id)}">Delete game</button></div>`);
+    openDialog('Delete this game?',`<p><strong>${m.players.map(p=>esc(p.name)).join(' vs ')}</strong><br>${esc(dateLabel(m.startedAt,true))}</p><p>This removes the game's scores and its contribution to player statistics. Player profiles are kept. This cannot be undone.${id===data.currentId?' A fresh game with the same players and rules will be ready in the match room.':''}</p><div class="dialog-actions"><button class="btn" data-action="match-detail" data-id="${esc(id)}" autofocus>Keep game</button><button class="btn danger" data-action="confirm-delete-match" data-id="${esc(id)}">Delete game</button></div>`);
   }
   function deleteMatch(id){
     const m=data.matches.find(m=>m.id===id);if(!m)return;
@@ -2548,7 +2617,10 @@
   });
   document.addEventListener('click',event=>{
     const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;
-    if(a==='tab'){tab=b.dataset.tab;render();}
+    if(a==='tab'){
+      if(b.closest('.winner-panel'))selectResultsYear(matchYear(current()));
+      tab=b.dataset.tab;render();
+    }
 
     else if(a==='hit')recordDart(b.dataset.code,boardClickPosition(event,b));
     else if(a==='multiplier'){precisionMultiplier=b.dataset.value;precisionOpen=true;render();}
@@ -2584,7 +2656,15 @@
     else if(a==='rules')rulesDialog();
     else if(a==='export')exportData();
     else if(a==='import')$('#import-file').click();
-    else if(a==='confirm-import'&&pendingImport){data=upgradeCurrentMatch(pendingImport);pendingImport=null;precisionMultiplier='S';tab='match';save();closeDialog();render();toast('Backup restored. Welcome back.');}
+    else if(a==='confirm-import'&&pendingImport){data=upgradeCurrentMatch(pendingImport);pendingImport=null;resultsYear=null;precisionMultiplier='S';tab='match';save();closeDialog();render();toast('Backup restored. Welcome back.');}
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.id!=='results-year')return;
+    const value=event.target.value;
+    selectResultsYear(value==='all'?value:Number(value));
+    render();
+    $('.screen').style.animation='none';
+    $('#results-year').focus({preventScroll:true});
   });
   document.addEventListener('change',event=>{if(event.target.dataset.rewardSlot)changeRewardSlot(event.target.dataset.rewardSlot,event.target.value);});
   document.addEventListener('change',event=>{const key=event.target.dataset.avatarPart;if(!key||!Object.hasOwn(avatarOptions,key)||!avatarDraft)return;avatarDraft[key]=Number(event.target.value);updateAvatarEditor();});
@@ -2613,6 +2693,7 @@
   // Keep multiple open copies in sync instead of overwriting another tab's visits.
   window.addEventListener('storage',event=>{if(event.key!==STORAGE_KEY||!event.newValue)return;try{const next=JSON.parse(event.newValue);if(validData(next)){data=upgradeCurrentMatch(next);achievementCache=null;precisionMultiplier='S';closeDialog();render();toast('Match updated from another tab.');}}catch(e){/* Preserve the current session on invalid external data. */}});
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+  watchNewYear();
   ensureAvatars(data);render();if(loadWarning){updateSaved();toast(loadWarning);}else save();
   </script>
 </body>

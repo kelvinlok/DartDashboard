@@ -26,9 +26,15 @@ For multi-leg matches, play completes the remaining places before starting the n
 
 Player profiles include **Noob**: the number of completed games finished in last place, using the final leg’s standings. Two-player losses count; solo, unfinished, and older multiplayer games without recorded final placements do not. Undoing a finish or deleting a game updates the count automatically.
 
+## Yearly results
+
+**Players** and **History** open on the current calendar year, even before the first game. Use **Year** to choose a year with recorded darts or **All years** for lifetime results. The selection follows you between the two pages until you reload.
+
+Each match counts toward the year it started, using the device’s local time. A game in progress at midnight stays together in its original year. An empty board left open over New Year counts toward the new year when you throw the first dart. Profiles, achievements, dart unlocks, and exported backups carry across years.
+
 ## Player charts
 
-Open **Players** to see each player’s running stats. The x-axis counts their completed games in start order. A multi-leg match counts as one game. Hover or tap a chart, or focus it and use the arrow keys, to see all four values after a particular game.
+Open **Players** to see each player’s running stats for the selected period. The x-axis counts their completed games in start order, starting at game one for each year. A multi-leg match counts as one game. Hover or tap a chart, or focus it and use the arrow keys, to see all four values after a particular game.
 
 - **Win rate** and **Noob rate** show wins and last-place finishes as percentages of all games completed so far.
 - **Average points per visit** divides total points by total visits. A short checkout counts as one visit, as does a visit with zero points.
@@ -122,6 +128,7 @@ node tests/player-trends-check.cjs
 node tests/achievements-check.cjs
 node tests/achievement-levels-check.cjs
 playwright-cli -s=oche-regression open http://127.0.0.1:8765/index.html
+playwright-cli -s=oche-regression run-code --filename=tests/year-results-browser-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/player-trends-browser-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/playing-order-check.js
 playwright-cli -s=oche-regression run-code --filename=tests/lineup-drag-check.js
